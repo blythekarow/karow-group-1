@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, ArrowDown, ChevronDown } from "lucide-react";
 import heroImage from "@/assets/insights-hero.jpg";
 
-const SUBSTACK_URL = "https://blythekarow.substack.com/";
+const SUBSTACK_URL = "https://thedevicefiles.substack.com/";
 
 const ThoughtLeadershipHero = () => {
   const scrollToArticles = () => {

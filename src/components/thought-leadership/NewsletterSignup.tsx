@@ -24,7 +24,7 @@ const NewsletterSignup = () => {
           {/* Substack embed */}
           <div className="max-w-md mx-auto">
             <iframe
-              src="https://blythekarow.substack.com/embed"
+              src="https://thedevicefiles.substack.com/embed"
               width="100%"
               height="320"
               style={{ border: "1px solid rgba(255,255,255,0.2)", background: "white", borderRadius: "12px" }}
