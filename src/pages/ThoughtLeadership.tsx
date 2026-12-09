@@ -3,9 +3,9 @@ import usePageSEO from "@/hooks/use-page-seo";
 import Navbar from "@/components/Navbar";
 import ThoughtLeadershipHero from "@/components/thought-leadership/ThoughtLeadershipHero";
 import SummitSection from "@/components/thought-leadership/SummitSection";
-import DeviceFilesIntroSection from "@/components/thought-leadership/DeviceFilesIntroSection";
+import BlytheSpotlight from "@/components/thought-leadership/BlytheSpotlight";
+import FollowHerInsightsSection from "@/components/thought-leadership/FollowHerInsightsSection";
 import SpeakingSection from "@/components/thought-leadership/SpeakingSection";
-import ConvergenceNewsletterSection from "@/components/thought-leadership/ConvergenceNewsletterSection";
 import SpotlightPromoSection from "@/components/thought-leadership/SpotlightPromoSection";
 import Footer from "@/components/Footer";
 
@@ -32,9 +32,8 @@ const ThoughtLeadership = () => {
     <div className="min-h-screen">
       <Navbar />
       <ThoughtLeadershipHero />
-      <DeviceFilesIntroSection />
-      <ConvergenceNewsletterSection />
-      <SpotlightPromoSection />
+      <BlytheSpotlight />
+      <FollowHerInsightsSection />
       <SpeakingSection />
       <SummitSection />
       <Footer />
