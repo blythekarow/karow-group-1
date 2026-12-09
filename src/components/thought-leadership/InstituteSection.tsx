@@ -1,8 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 
-// Link target swaps to Erica's Commercialization Institute site when it exists.
-const INSTITUTE_URL = "/institute";
+const INSTITUTE_URL = "https://commercializationinstitute.kit.com";
 
 const InstituteSection = () => (
   <section className="py-16 md:py-20 bg-muted/40">
@@ -14,15 +13,12 @@ const InstituteSection = () => (
         <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
           The Commercialization Institute
         </h2>
-        <p className="text-lg text-muted-foreground max-w-2xl mb-8">
-          Coming soon.
-        </p>
         <Button
           asChild
           size="lg"
           className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground"
         >
-          <a href={INSTITUTE_URL}>
+          <a href={INSTITUTE_URL} target="_blank" rel="noopener noreferrer">
             Visit the Commercialization Institute
             <ArrowRight className="ml-2 h-5 w-5" />
           </a>
