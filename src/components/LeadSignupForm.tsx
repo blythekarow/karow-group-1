@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
 
 const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
 
@@ -11,7 +10,6 @@ export interface LeadFormData {
   email: string;
   company: string;
   role: string;
-  newsletter: boolean;
 }
 
 interface LeadSignupFormProps {
@@ -26,7 +24,6 @@ const LeadSignupForm = ({ source, buttonLabel, onSuccess }: LeadSignupFormProps)
     email: "",
     company: "",
     role: "",
-    newsletter: false,
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -46,7 +43,7 @@ const LeadSignupForm = ({ source, buttonLabel, onSuccess }: LeadSignupFormProps)
         email: form.email,
         company: form.company,
         role: form.role,
-        newsletter: form.newsletter ? "yes" : "no",
+        convergence_newsletter: "yes",
       });
       await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
       onSuccess(form);
@@ -97,16 +94,10 @@ const LeadSignupForm = ({ source, buttonLabel, onSuccess }: LeadSignupFormProps)
           />
         </div>
       </div>
-      <div className="flex items-center gap-2">
-        <Checkbox
-          id={`${source}-newsletter`}
-          checked={form.newsletter}
-          onCheckedChange={(checked) => setForm({ ...form, newsletter: checked === true })}
-        />
-        <Label htmlFor={`${source}-newsletter`} className="font-normal cursor-pointer">
-          Also send me The Device Files newsletter.
-        </Label>
-      </div>
+      <p className="text-sm text-muted-foreground">
+        By signing up you will also receive the Convergence newsletter from The Device Files.
+        You can unsubscribe at any time.
+      </p>
       {error && <p className="text-sm text-destructive">{error}</p>}
       <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
         {submitting ? "Sending..." : buttonLabel}

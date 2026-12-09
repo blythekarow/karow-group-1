@@ -2,12 +2,6 @@ import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import InquiryDialog from "@/components/InquiryDialog";
 import logoIcon from "@/assets/logo-icon.webp";
 
@@ -19,7 +13,6 @@ const insightsItems = [
   { label: "CES Health Tech Guide", to: "/ces" },
   { label: "The Device Files", href: SUBSTACK_URL, external: true },
   { label: "Thought Leadership Series", href: "/the-device-files" },
-  { label: "Speaking & Media", to: "/insights" },
 ];
 
 const Navbar = () => {
@@ -83,42 +76,43 @@ const Navbar = () => {
             <Link to="/services" className={linkClass("/services")}>
               Services
             </Link>
-            <Link to="/institute" className={linkClass("/institute")}>
-              Commercialization Institute
-            </Link>
-            <DropdownMenu>
-              <DropdownMenuTrigger
-                className={`flex items-center gap-1 font-medium transition-colors outline-none ${
+            <div className="relative group">
+              <Link
+                to="/insights"
+                className={`flex items-center gap-1 font-medium transition-colors ${
                   insightsActive ? "text-primary" : "text-background hover:text-primary"
                 }`}
               >
                 Insights
                 <ChevronDown className="h-4 w-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="z-[60]">
-                {insightsItems.map((item) =>
-                  item.to ? (
-                    <DropdownMenuItem key={item.label} asChild>
-                      <Link to={item.to} className="cursor-pointer">
+              </Link>
+              <div className="absolute left-0 top-full pt-2 hidden group-hover:block z-[60]">
+                <div className="min-w-[230px] rounded-md border border-border bg-popover py-1 shadow-lg">
+                  {insightsItems.map((item) =>
+                    item.to ? (
+                      <Link
+                        key={item.label}
+                        to={item.to}
+                        className="block px-4 py-2 text-sm text-popover-foreground hover:bg-muted"
+                      >
                         {item.label}
                       </Link>
-                    </DropdownMenuItem>
-                  ) : (
-                    <DropdownMenuItem key={item.label} asChild>
+                    ) : (
                       <a
+                        key={item.label}
                         href={item.href}
-                        className="cursor-pointer"
+                        className="block px-4 py-2 text-sm text-popover-foreground hover:bg-muted"
                         {...(item.external
                           ? { target: "_blank", rel: "noopener noreferrer" }
                           : {})}
                       >
                         {item.label}
                       </a>
-                    </DropdownMenuItem>
-                  )
-                )}
-              </DropdownMenuContent>
-            </DropdownMenu>
+                    )
+                  )}
+                </div>
+              </div>
+            </div>
             <Link to="/about" className={linkClass("/about")}>
               About
             </Link>
@@ -156,12 +150,9 @@ const Navbar = () => {
               <Link to="/services" onClick={closeMobileMenu} className={linkClass("/services")}>
                 Services
               </Link>
-              <Link to="/institute" onClick={closeMobileMenu} className={linkClass("/institute")}>
-                Commercialization Institute
-              </Link>
-              <span className="text-sm uppercase tracking-wider text-background/60">
+              <Link to="/insights" onClick={closeMobileMenu} className={linkClass("/insights")}>
                 Insights
-              </span>
+              </Link>
               <div className="flex flex-col gap-3 pl-4">
                 {insightsItems.map((item) =>
                   item.to ? (
