@@ -24,7 +24,9 @@ const InterestedInMore = () => (
         </span>
       </a>
       <a
-        href="/institute"
+        href="https://commercializationinstitute.kit.com"
+        target="_blank"
+        rel="noopener noreferrer"
         className="group block rounded-lg border border-border bg-card p-8 transition-shadow hover:shadow-lg"
       >
         <h3 className="text-xl font-semibold text-foreground mb-2">
