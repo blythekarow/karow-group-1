@@ -12,6 +12,9 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsOfService from "./pages/TermsOfService";
 import NotFound from "./pages/NotFound";
 import ScrollToTop from "./components/ScrollToTop";
+import CesGuide from "./pages/CesGuide";
+import Spotlight from "./pages/Spotlight";
+import Institute from "./pages/Institute";
 
 const queryClient = new QueryClient();
 
@@ -28,6 +31,9 @@ const App = () => (
           <Route path="/services" element={<Services />} />
           <Route path="/insights" element={<ThoughtLeadership />} />
           <Route path="/assessment" element={<Assessment />} />
+          <Route path="/ces" element={<CesGuide />} />
+          <Route path="/spotlight" element={<Spotlight />} />
+          <Route path="/institute" element={<Institute />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
