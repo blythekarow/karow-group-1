@@ -5,9 +5,9 @@ import ThoughtLeadershipHero from "@/components/thought-leadership/ThoughtLeader
 import SummitSection from "@/components/thought-leadership/SummitSection";
 import BlytheSpotlight from "@/components/thought-leadership/BlytheSpotlight";
 import NewsletterSignup from "@/components/thought-leadership/NewsletterSignup";
-import DeviceFilesPodcast from "@/components/thought-leadership/DeviceFilesPodcast";
 import SpeakingSection from "@/components/thought-leadership/SpeakingSection";
-import PartnerSection from "@/components/thought-leadership/PartnerSection";
+import ConvergenceNewsletterSection from "@/components/thought-leadership/ConvergenceNewsletterSection";
+import SpotlightPromoSection from "@/components/thought-leadership/SpotlightPromoSection";
 import Footer from "@/components/Footer";
 
 const ThoughtLeadership = () => {
@@ -15,7 +15,7 @@ const ThoughtLeadership = () => {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "Insights & Thought Leadership",
-    "description": "MedTech insights, articles, and the Device Files podcast. Stay ahead with expert perspectives on medical technology strategy and commercialization.",
+    "description": "Articles, the Convergence newsletter, and The Spotlight monthly report from The Device Files, with speaking and the Thought Leadership Series.",
     "publisher": {
       "@type": "Organization",
       "name": "The Karow Advisory Group",
@@ -25,7 +25,7 @@ const ThoughtLeadership = () => {
 
   usePageSEO({
     title: "Insights & Thought Leadership | The Karow Advisory Group",
-    description: "MedTech insights, articles, and the Device Files podcast. Stay ahead with expert perspectives on medical technology strategy and commercialization.",
+    description: "Articles, the Convergence newsletter, and The Spotlight monthly report from The Device Files, with speaking and the Thought Leadership Series.",
     jsonLd,
   });
 
@@ -33,11 +33,11 @@ const ThoughtLeadership = () => {
     <div className="min-h-screen">
       <Navbar />
       <ThoughtLeadershipHero />
+      <ConvergenceNewsletterSection />
+      <SpotlightPromoSection />
       <BlytheSpotlight />
       <SpeakingSection />
-      <DeviceFilesPodcast />
       <SummitSection />
-      <PartnerSection />
       <NewsletterSignup />
       <Footer />
     </div>

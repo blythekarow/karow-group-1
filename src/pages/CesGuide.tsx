@@ -13,13 +13,10 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Download } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import InterestedInMore from "@/components/InterestedInMore";
 
 const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
-// Placeholder until the final guide PDF is ready.
-const GUIDE_PDF_URL = "/downloads/the-device-files-ces-health-tech-guide.pdf";
 
 const DinnerRequestDialog = ({
   open,
@@ -163,15 +160,13 @@ const CesGuide = () => {
             </div>
           ) : (
             <div className="max-w-3xl mx-auto">
-              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-6">
-                Your guide is ready.
+              <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Your guide is on its way.
               </h1>
-              <Button asChild size="lg" className="mb-12">
-                <a href={GUIDE_PDF_URL} download>
-                  <Download className="h-5 w-5 mr-2" />
-                  Download the CES Health Tech Guide
-                </a>
-              </Button>
+              <p className="text-lg text-muted-foreground mb-12">
+                The CES Health Tech Guide is being sent to your email now. If it has not
+                arrived in a few minutes, check your spam folder.
+              </p>
 
               <div className="rounded-lg border border-border bg-card overflow-hidden">
                 {/* Invite image goes here when Blythe sends it. */}

@@ -3,13 +3,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LeadSignupForm from "@/components/LeadSignupForm";
 import InterestedInMore from "@/components/InterestedInMore";
-import { Button } from "@/components/ui/button";
-import { Download, FileText, CalendarDays, ArrowRight } from "lucide-react";
+import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 
-// Placeholder until the final report PDF is ready (January 1).
-const REPORT_PDF_URL = "/downloads/the-spotlight-cardiac-wearables.pdf";
 // Swap for The Device Files LinkedIn page address when Blythe sends it.
 const DEVICE_FILES_LINK = "https://thedevicefiles.substack.com";
 
@@ -20,6 +17,7 @@ const pastSpotlights: {
   description: string;
   reportUrl: string;
 }[] = [];
+// Past-issue report links go in the list above once issues exist.
 
 const Spotlight = () => {
   const [reportDone, setReportDone] = useState(false);
@@ -78,15 +76,13 @@ const Spotlight = () => {
                   </>
                 ) : (
                   <>
-                    <h2 className="text-xl font-semibold text-foreground mb-4">
-                      Your report is ready.
+                    <h2 className="text-xl font-semibold text-foreground mb-2">
+                      Your report is on its way.
                     </h2>
-                    <Button asChild>
-                      <a href={REPORT_PDF_URL} download>
-                        <Download className="h-5 w-5 mr-2" />
-                        Download The Spotlight: Cardiac Wearables
-                      </a>
-                    </Button>
+                    <p className="text-muted-foreground">
+                      The Spotlight: Cardiac Wearables is being sent to your email now. If it
+                      has not arrived in a few minutes, check your spam folder.
+                    </p>
                   </>
                 )}
               </div>
