@@ -14,6 +14,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import headshot from "@/assets/blythe-headshot-new.png";
+import dinnerInvite from "@/assets/ces-dinner-invite.jpg";
 import InterestedInMore from "@/components/InterestedInMore";
 
 const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
@@ -169,10 +170,11 @@ const CesGuide = () => {
               </p>
 
               <div className="rounded-lg border border-border bg-card overflow-hidden">
-                {/* Invite image goes here when Blythe sends it. */}
-                <div className="flex items-center justify-center bg-muted aspect-[2/1] text-muted-foreground text-sm">
-                  Dinner invitation image
-                </div>
+                <img
+                  src={dinnerInvite}
+                  alt="The Device Files Thought Leadership Series dinner invitation, CES 2027"
+                  className="w-full object-cover"
+                />
                 <div className="p-6 md:p-8">
                   <p className="text-lg text-foreground mb-6">
                     The Device Files Thought Leadership Series dinner, Wednesday, January 6, 7 PM,

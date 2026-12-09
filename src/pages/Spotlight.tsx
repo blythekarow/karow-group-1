@@ -6,6 +6,7 @@ import InterestedInMore from "@/components/InterestedInMore";
 import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
+import vitalfriendLogo from "@/assets/vitalfriend-logo.png";
 
 const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
 
@@ -135,10 +136,11 @@ const Spotlight = () => {
                 Sponsors
               </p>
               <div className="flex flex-wrap items-center gap-10">
-                {/* Swap this tile for the VitalFriend logo when Blythe sends it. */}
-                <div className="flex h-16 min-w-[180px] items-center justify-center rounded-md border border-border bg-card px-6 text-lg font-semibold text-foreground">
-                  VitalFriend
-                </div>
+                <img
+                  src={vitalfriendLogo}
+                  alt="VitalFriend"
+                  className="h-12 w-auto object-contain"
+                />
                 <img
                   src={karowLogo}
                   alt="The Karow Advisory Group"
