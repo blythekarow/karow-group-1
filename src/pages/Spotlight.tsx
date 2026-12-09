@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LeadSignupForm from "@/components/LeadSignupForm";
@@ -21,6 +21,13 @@ const pastSpotlights: {
 const Spotlight = () => {
   const [reportDone, setReportDone] = useState(false);
   const [roundtableDone, setRoundtableDone] = useState(false);
+
+  useEffect(() => {
+    const id = window.location.hash.replace("#", "");
+    if (!id) return;
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  }, []);
 
   return (
     <div className="min-h-screen bg-background">
@@ -55,7 +62,7 @@ const Spotlight = () => {
 
             <div className="grid gap-8 lg:grid-cols-2 items-start">
               {/* Get the report */}
-              <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+              <div id="report" className="scroll-mt-28 rounded-lg border border-border bg-card p-6 md:p-8">
                 {!reportDone ? (
                   <>
                     <div className="flex items-start gap-3 mb-6">
@@ -87,7 +94,7 @@ const Spotlight = () => {
               </div>
 
               {/* Register for the roundtable */}
-              <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+              <div id="roundtable" className="scroll-mt-28 rounded-lg border border-border bg-card p-6 md:p-8">
                 {!roundtableDone ? (
                   <>
                     <div className="flex items-start gap-3 mb-6">
