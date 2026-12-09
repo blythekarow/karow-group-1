@@ -38,8 +38,10 @@ const ServicesHero = () => {
 
               {/* Subheadline */}
               <p className="text-lg md:text-xl text-background/80 mb-8 max-w-xl">
-                From product strategy to market launch, we provide the integrated expertise and
-                strategic leadership that gets medical devices cleared, adopted, and paid for.
+                We don't just help you execute. We structure the path before execution
+                begins. From product strategy to market launch, we provide the integrated
+                expertise and strategic leadership that gets medical devices cleared, adopted,
+                and paid for.
               </p>
 
               {/* CTA */}
