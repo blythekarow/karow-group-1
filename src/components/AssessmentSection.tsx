@@ -38,7 +38,7 @@ const AssessmentSection = () => {
             <p className="text-lg md:text-xl text-white/85 mb-10 leading-relaxed max-w-xl">
               Based on the D.E.V.I.C.E.™ Framework published in{" "}
               <a
-                href="https://blythekarow.substack.com/"
+                href="https://thedevicefiles.substack.com/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary underline underline-offset-2 hover:text-white transition-colors"
