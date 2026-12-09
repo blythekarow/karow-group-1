@@ -7,8 +7,7 @@ import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 
-// Swap for The Device Files LinkedIn page address when Blythe sends it.
-const DEVICE_FILES_LINK = "https://thedevicefiles.substack.com";
+const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
 
 // Add past issues here once there are any; the section only renders when this list has entries.
 const pastSpotlights: {
