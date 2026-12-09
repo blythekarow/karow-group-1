@@ -16,9 +16,15 @@ interface LeadSignupFormProps {
   source: string;
   buttonLabel: string;
   onSuccess: (data: LeadFormData) => void;
+  consentText?: string;
 }
 
-const LeadSignupForm = ({ source, buttonLabel, onSuccess }: LeadSignupFormProps) => {
+const LeadSignupForm = ({
+  source,
+  buttonLabel,
+  onSuccess,
+  consentText = "By signing up you will also receive the Convergence newsletter from The Device Files. You can unsubscribe at any time.",
+}: LeadSignupFormProps) => {
   const [form, setForm] = useState<LeadFormData>({
     name: "",
     email: "",
@@ -94,10 +100,7 @@ const LeadSignupForm = ({ source, buttonLabel, onSuccess }: LeadSignupFormProps)
           />
         </div>
       </div>
-      <p className="text-sm text-muted-foreground">
-        By signing up you will also receive the Convergence newsletter from The Device Files.
-        You can unsubscribe at any time.
-      </p>
+      <p className="text-sm text-muted-foreground">{consentText}</p>
       {error && <p className="text-sm text-destructive">{error}</p>}
       <Button type="submit" disabled={submitting} className="w-full sm:w-auto">
         {submitting ? "Sending..." : buttonLabel}
