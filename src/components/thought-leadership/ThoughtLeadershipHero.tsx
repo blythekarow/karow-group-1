@@ -1,17 +1,10 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowDown, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from "@/assets/insights-hero.jpg";
 
 const SUBSTACK_URL = "https://thedevicefiles.substack.com/";
 
 const ThoughtLeadershipHero = () => {
-  const scrollToArticles = () => {
-    const element = document.getElementById("recent-articles");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section className="relative min-h-[80vh] flex pt-16 overflow-hidden">
       {/* Background image with overlay */}
@@ -56,20 +49,22 @@ const ThoughtLeadershipHero = () => {
                   size="lg"
                   className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 text-base font-semibold px-8 py-4 rounded-md"
                 >
-                  <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
+                  <a href={`${SUBSTACK_URL}/subscribe`} target="_blank" rel="noopener noreferrer">
                     Subscribe to The Device Files
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </a>
                 </Button>
 
                 <Button
+                  asChild
                   variant="outline"
                   size="lg"
-                  onClick={scrollToArticles}
                   className="border-2 border-background bg-background/10 text-background hover:bg-background/20 transition-all duration-200 text-base font-semibold px-8 py-4"
                 >
-                  Explore Recent Articles
-                  <ArrowDown className="ml-2 h-5 w-5" />
+                  <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
+                    Explore Recent Articles
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </a>
                 </Button>
               </div>
             </div>
