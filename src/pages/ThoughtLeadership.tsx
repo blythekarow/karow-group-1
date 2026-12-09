@@ -5,6 +5,7 @@ import ThoughtLeadershipHero from "@/components/thought-leadership/ThoughtLeader
 import SummitSection from "@/components/thought-leadership/SummitSection";
 import BlytheSpotlight from "@/components/thought-leadership/BlytheSpotlight";
 import FollowHerInsightsSection from "@/components/thought-leadership/FollowHerInsightsSection";
+import InstituteSection from "@/components/thought-leadership/InstituteSection";
 import SpeakingSection from "@/components/thought-leadership/SpeakingSection";
 import SpotlightPromoSection from "@/components/thought-leadership/SpotlightPromoSection";
 import Footer from "@/components/Footer";
@@ -34,6 +35,7 @@ const ThoughtLeadership = () => {
       <ThoughtLeadershipHero />
       <BlytheSpotlight />
       <FollowHerInsightsSection />
+      <InstituteSection />
       <SpeakingSection />
       <SummitSection />
       <Footer />
