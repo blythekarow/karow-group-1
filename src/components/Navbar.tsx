@@ -76,6 +76,9 @@ const Navbar = () => {
             <Link to="/services" className={linkClass("/services")}>
               Services
             </Link>
+            <Link to="/about" className={linkClass("/about")}>
+              About
+            </Link>
             <div className="relative group">
               <Link
                 to="/insights"
@@ -113,9 +116,6 @@ const Navbar = () => {
                 </div>
               </div>
             </div>
-            <Link to="/about" className={linkClass("/about")}>
-              About
-            </Link>
             <InquiryDialog
               trigger={contactTrigger}
               formType="contact"
@@ -150,6 +150,9 @@ const Navbar = () => {
               <Link to="/services" onClick={closeMobileMenu} className={linkClass("/services")}>
                 Services
               </Link>
+              <Link to="/about" onClick={closeMobileMenu} className={linkClass("/about")}>
+                About
+              </Link>
               <Link to="/insights" onClick={closeMobileMenu} className={linkClass("/insights")}>
                 Insights
               </Link>
@@ -179,9 +182,6 @@ const Navbar = () => {
                   )
                 )}
               </div>
-              <Link to="/about" onClick={closeMobileMenu} className={linkClass("/about")}>
-                About
-              </Link>
               <InquiryDialog
                 trigger={
                   <button className="font-medium text-left text-background hover:text-primary transition-colors">
