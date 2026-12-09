@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Mic2 } from "lucide-react";
 import InquiryDialog from "@/components/InquiryDialog";
-import blytheMain from "@/assets/blythe-stage-main.jpg";
+import blytheMain from "@/assets/blythe-isi-stage.jpg";
 import lsiPanel from "@/assets/blythe-lsi-panel.jpg";
 import medtechWorld from "@/assets/blythe-medtech-world.jpg";
 import medtechInnovator from "@/assets/blythe-medtech-innovator.jpg";
@@ -79,7 +79,7 @@ const BlytheSpotlight = () => {
               <div className="flex items-center gap-6 opacity-50">
                 <a href="https://www.barrons.com/articles/oura-ipo-cancels-stock-ring-5cdadb9a" target="_blank" rel="noopener noreferrer" className="font-serif text-lg text-foreground hover:opacity-70" aria-label="Barron's">Barron&rsquo;s</a>
                 <a href="https://www.jmir.org/2026/1/e101881" target="_blank" rel="noopener noreferrer" className="font-semibold text-lg text-foreground hover:opacity-70" aria-label="JMIR">JMIR</a>
-                <a href="https://thedevicefiles.substack.com/" target="_blank" rel="noopener noreferrer" className="font-serif italic text-lg text-foreground hover:opacity-70" aria-label="The Device Files">The Device Files</a>
+                <a href="https://blythekarow.substack.com/" target="_blank" rel="noopener noreferrer" className="font-serif italic text-lg text-foreground hover:opacity-70" aria-label="The Device Files">The Device Files</a>
               </div>
             </div>
           </div>

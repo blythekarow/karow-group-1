@@ -33,8 +33,9 @@ const SpeakingSection = () => {
 
   return (
     <section
+      id="speaking"
       ref={ref}
-      className="py-16 overflow-hidden relative bg-background"
+      className="scroll-mt-20 py-16 overflow-hidden relative bg-background"
     >
       {/* Background image with gradient fade from right */}
       <div
@@ -73,7 +74,7 @@ const SpeakingSection = () => {
               The Keynote
             </p>
             <h3 className="text-2xl font-bold text-background mb-2">
-              Regulation Is the De-Risking Strategy
+              Are You Sure You’re Not a Medical Device?
             </h3>
             <p className="text-background/80">
               Why the riskiest path is the one around the FDA, and how companies winning the convergence
