@@ -4,10 +4,9 @@ import usePageSEO from "@/hooks/use-page-seo";
 import Navbar from "@/components/Navbar";
 import ThoughtLeadershipHero from "@/components/thought-leadership/ThoughtLeadershipHero";
 import SummitSection from "@/components/thought-leadership/SummitSection";
-import BlytheSpotlight from "@/components/thought-leadership/BlytheSpotlight";
 import FollowHerInsightsSection from "@/components/thought-leadership/FollowHerInsightsSection";
 import InstituteSection from "@/components/thought-leadership/InstituteSection";
-import SpeakingSection from "@/components/thought-leadership/SpeakingSection";
+import BlytheInActionSection from "@/components/thought-leadership/BlytheInActionSection";
 import SpotlightPromoSection from "@/components/thought-leadership/SpotlightPromoSection";
 import Footer from "@/components/Footer";
 
@@ -45,11 +44,10 @@ const ThoughtLeadership = () => {
     <div className="min-h-screen">
       <Navbar />
       <ThoughtLeadershipHero />
-      <BlytheSpotlight />
       <FollowHerInsightsSection />
+      <BlytheInActionSection />
       <InstituteSection />
       <SummitSection />
-      <SpeakingSection />
       <Footer />
     </div>
   );

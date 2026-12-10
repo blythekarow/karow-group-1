@@ -8,7 +8,6 @@ import logoIcon from "@/assets/logo-icon.webp";
 const CALENDLY_URL = "https://calendly.com/blythe-karow/new-client-introductory-meeting";
 
 const insightsItems = [
-  { label: "Speaking", to: "/insights#speaking" },
   { label: "Thought Leadership", to: "/insights#insights" },
   { label: "CES Health Tech Guide", to: "/ces" },
   { label: "Commercialization Institute", href: "https://commercializationinstitute.kit.com", external: true },
@@ -72,11 +71,14 @@ const Navbar = () => {
 
           {/* Desktop Navigation */}
           <div className="hidden lg:flex items-center gap-8">
+            <Link to="/about" className={linkClass("/about")}>
+              About
+            </Link>
             <Link to="/services" className={linkClass("/services")}>
               Services
             </Link>
-            <Link to="/about" className={linkClass("/about")}>
-              About
+            <Link to="/speaking" className={linkClass("/speaking")}>
+              Speaking
             </Link>
             <div className="relative group">
               <Link
@@ -146,11 +148,14 @@ const Navbar = () => {
         {isMobileMenuOpen && (
           <div className="lg:hidden mt-4 pb-4 border-t border-background/20 pt-4 animate-fade-in">
             <div className="flex flex-col gap-4">
+              <Link to="/about" onClick={closeMobileMenu} className={linkClass("/about")}>
+                About
+              </Link>
               <Link to="/services" onClick={closeMobileMenu} className={linkClass("/services")}>
                 Services
               </Link>
-              <Link to="/about" onClick={closeMobileMenu} className={linkClass("/about")}>
-                About
+              <Link to="/speaking" onClick={closeMobileMenu} className={linkClass("/speaking")}>
+                Speaking
               </Link>
               <Link to="/insights" onClick={closeMobileMenu} className={linkClass("/insights")}>
                 Insights

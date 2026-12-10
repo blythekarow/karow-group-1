@@ -17,23 +17,42 @@ const FollowHerInsightsSection = () => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.08 });
 
   return (
-    <section id="insights" ref={ref} className="scroll-mt-20 py-16 md:py-20 bg-accent">
+    <section id="insights" ref={ref} className="scroll-mt-20 py-16 md:py-20 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div
           className={`max-w-5xl mx-auto transition-all duration-700 ${
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-background mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
             Follow Her Insights
           </h2>
 
+          {/* Featured: the CES guide */}
+          <a
+            href="/ces"
+            className="mb-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-lg border border-primary/50 bg-primary/10 p-6 transition-colors hover:bg-primary/15"
+          >
+            <div className="flex-grow">
+              <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
+                Free Guide
+              </p>
+              <p className="text-lg text-foreground font-semibold">
+                The Device Files CES Health Tech Guide: where the health tech is at CES 2027,
+                how to get around the Venetian, and the after-hours events worth getting into.
+              </p>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-2 font-semibold text-primary">
+              Get the guide
+              <ArrowRight className="h-5 w-5" />
+            </span>
+          </a>
+
           <div className="space-y-8">
             {/* The Device Files */}
-            <div className="grid md:grid-cols-2 rounded-lg border border-background/20 bg-background/5 overflow-hidden">
+            <div className="grid md:grid-cols-2 rounded-lg border border-border bg-card overflow-hidden shadow-sm">
               <div
-                className="flex items-center justify-center min-h-[220px] p-4"
-                style={{ backgroundColor: "#ffffff" }}
+                className="flex items-center justify-center min-h-[220px] p-4 bg-white"
               >
                 <img
                   src={deviceFilesBrand}
@@ -45,8 +64,8 @@ const FollowHerInsightsSection = () => {
                 <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
                   The Publication
                 </p>
-                <h3 className="text-2xl font-bold text-background mb-3">The Device Files</h3>
-                <p className="text-background/80 mb-6 flex-grow">
+                <h3 className="text-2xl font-bold text-foreground mb-3">The Device Files</h3>
+                <p className="text-muted-foreground mb-6 flex-grow">
                   The weekly long-form article on wearables, AI health, and the line into
                   regulated medical products, read by leaders across all of the top wearable
                   companies, as well as the investor and startup communities in the United
@@ -67,7 +86,7 @@ const FollowHerInsightsSection = () => {
             </div>
 
             {/* Convergence */}
-            <div className="grid md:grid-cols-2 rounded-lg border border-background/20 bg-background/5 overflow-hidden">
+            <div className="grid md:grid-cols-2 rounded-lg border border-border bg-card overflow-hidden shadow-sm">
               <div
                 className="flex items-center justify-center min-h-[220px] p-4"
                 style={{ backgroundColor: "#01150f" }}
@@ -82,8 +101,8 @@ const FollowHerInsightsSection = () => {
                 <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
                   The Weekly Newsletter
                 </p>
-                <h3 className="text-2xl font-bold text-background mb-3">Convergence</h3>
-                <p className="text-background/80 mb-6 flex-grow">
+                <h3 className="text-2xl font-bold text-foreground mb-3">Convergence</h3>
+                <p className="text-muted-foreground mb-6 flex-grow">
                   Everything at the convergence of consumer tech, AI, and medtech, in one
                   weekly email: top headlines, policy updates, FDA authorizations and warning
                   letters, company news, funding, and who's hiring.
@@ -103,12 +122,12 @@ const FollowHerInsightsSection = () => {
             </div>
 
             {/* Monthly Spotlights */}
-            <div className="rounded-lg border border-background/20 bg-background/5 p-6 md:p-8">
+            <div className="rounded-lg border border-border bg-card p-6 md:p-8 shadow-sm">
               <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
                 Coming in January
               </p>
-              <h3 className="text-2xl font-bold text-background mb-3">Monthly Spotlights</h3>
-              <p className="text-background/80 mb-6">
+              <h3 className="text-2xl font-bold text-foreground mb-3">Monthly Spotlights</h3>
+              <p className="text-muted-foreground mb-6">
                 Each month, a deep dive into one area of health tech, with a{" "}
                 <span className="font-semibold text-primary">free industry report</span> and a{" "}
                 <span className="font-semibold text-primary">live roundtable</span> with the
@@ -120,10 +139,10 @@ const FollowHerInsightsSection = () => {
                     <span className="w-24 shrink-0 text-sm font-semibold uppercase tracking-wider text-primary">
                       {item.month}
                     </span>
-                    <span className="text-background">{item.topic}</span>
+                    <span className="text-foreground">{item.topic}</span>
                   </div>
                 ))}
-                <p className="text-sm text-background/70 pl-[6.75rem]">
+                <p className="text-sm text-muted-foreground pl-[6.75rem]">
                   More to come each month.
                 </p>
               </div>

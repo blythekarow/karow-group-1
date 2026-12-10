@@ -48,7 +48,7 @@ const ThoughtLeadershipHero = () => {
                   className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 text-base font-semibold px-8 py-4 rounded-md"
                 >
                   <a href="#insights">
-                    Follow Her Insights
+                    Thought Leadership
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </a>
                 </Button>
@@ -59,8 +59,12 @@ const ThoughtLeadershipHero = () => {
                   size="lg"
                   className="border-2 border-background bg-background/10 text-background hover:bg-background/20 transition-all duration-200 text-base font-semibold px-8 py-4"
                 >
-                  <a href="#speaking">
-                    Book Blythe to Speak
+                  <a
+                    href="https://commercializationinstitute.kit.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Commercialization Institute
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </a>
                 </Button>
