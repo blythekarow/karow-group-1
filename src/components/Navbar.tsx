@@ -6,13 +6,12 @@ import InquiryDialog from "@/components/InquiryDialog";
 import logoIcon from "@/assets/logo-icon.webp";
 
 const CALENDLY_URL = "https://calendly.com/blythe-karow/new-client-introductory-meeting";
-const SUBSTACK_URL = "https://thedevicefiles.substack.com";
 
 const insightsItems = [
-  { label: "The Device Files", href: SUBSTACK_URL, external: true },
-  { label: "Convergence", href: "https://devicefilesconvergence.substack.com", external: true },
-  { label: "Thought Leadership Series", href: "/the-device-files" },
+  { label: "Speaking", to: "/insights#speaking" },
+  { label: "Thought Leadership", to: "/insights#insights" },
   { label: "CES Health Tech Guide", to: "/ces" },
+  { label: "Commercialization Institute", href: "https://commercializationinstitute.kit.com", external: true },
 ];
 
 const Navbar = () => {
