@@ -120,15 +120,31 @@ const Speaking = () => {
                   companies crossing, from 25 years and 35+ products in regulated devices,
                   and from publishing The Device Files.
                 </p>
-                {requestDialog(
+                <div className="flex flex-col sm:flex-row gap-4">
+                  {requestDialog(
+                    <Button
+                      size="lg"
+                      className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 text-base font-semibold px-8 py-4 rounded-md"
+                    >
+                      Request Blythe to Speak
+                      <ArrowRight className="ml-2 h-5 w-5" />
+                    </Button>
+                  )}
                   <Button
+                    asChild
+                    variant="outline"
                     size="lg"
-                    className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 text-base font-semibold px-8 py-4 rounded-md"
+                    className="border-2 border-background bg-background/10 text-background hover:bg-background/20 transition-all duration-200 text-base font-semibold px-8 py-4"
                   >
-                    Request Blythe to Speak
-                    <ArrowRight className="ml-2 h-5 w-5" />
+                    <a
+                      href="/downloads/blythe-karow-speaker-one-sheet.pdf"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View the One-Sheet
+                    </a>
                   </Button>
-                )}
+                </div>
               </div>
             </div>
           </div>
@@ -283,11 +299,14 @@ const Speaking = () => {
               <div>
                 <Button
                   asChild
-                  variant="outline"
-                  className="border-background/40 bg-transparent text-background hover:bg-background/10"
+                  className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground"
                 >
-                  <a href="/downloads/blythe-karow-speaker-one-sheet.pdf" download>
-                    Download the one-sheet
+                  <a
+                    href="/downloads/blythe-karow-speaker-one-sheet.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View the one-sheet
                   </a>
                 </Button>
               </div>
