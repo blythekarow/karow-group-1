@@ -118,13 +118,20 @@ const Speaking = () => {
 
       {/* Hero, house style: full image with gradient fade */}
       <section className="relative min-h-[80vh] flex pt-16 overflow-hidden">
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-accent">
           <img
             src={stagePhoto}
             alt=""
-            className="w-full h-full object-cover object-center"
+            className="absolute inset-y-0 right-0 w-[68%] h-full object-cover"
+            style={{ objectPosition: "center 12%" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-accent via-accent/70 via-50% to-transparent" />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to right, hsl(var(--accent)) 0%, hsl(var(--accent)) 38%, hsl(var(--accent) / 0.6) 62%, hsl(var(--accent) / 0) 100%)",
+            }}
+          />
         </div>
         <div className="relative z-10 container mx-auto px-6 flex items-center">
           <div className="max-w-3xl py-12">
