@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Mic2 } from "lucide-react";
 import InquiryDialog from "@/components/InquiryDialog";
-import blytheMain from "@/assets/blythe-stage-main.jpg";
+import blytheMain from "@/assets/blythe-isi-stage.jpg";
 import lsiPanel from "@/assets/blythe-lsi-panel.jpg";
 import medtechWorld from "@/assets/blythe-medtech-world.jpg";
 import medtechInnovator from "@/assets/blythe-medtech-innovator.jpg";

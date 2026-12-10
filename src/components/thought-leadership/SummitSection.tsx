@@ -49,12 +49,12 @@ const SummitSection = () => {
             The Device Files Thought Leadership Series
           </h2>
           <p className="text-lg md:text-xl text-white/85 mb-4 leading-relaxed">
-            Private tables for leaders at the convergence of consumer tech, AI, and medical devices, held during
-            MedTech World in Malta, CES in Las Vegas, and health.tech in Basel.
-          </p>
-          <p className="text-lg md:text-xl text-white/85 mb-8 leading-relaxed">
             Executives, thought leaders, operators, and innovators, coming together to connect and to discuss
             where the future is evolving.
+          </p>
+          <p className="text-lg md:text-xl text-white/85 mb-8 leading-relaxed">
+            The Device Files hosts a series of dinners and events throughout the year at top conferences
+            across the world.
           </p>
           <Button
             asChild

@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
-const SUBSTACK_URL = "https://blythekarow.substack.com/";
+const SUBSTACK_URL = "https://thedevicefiles.substack.com/";
 
 interface Article {
   title: string;

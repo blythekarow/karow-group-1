@@ -1,17 +1,8 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ArrowDown, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import heroImage from "@/assets/insights-hero.jpg";
 
-const SUBSTACK_URL = "https://blythekarow.substack.com/";
-
 const ThoughtLeadershipHero = () => {
-  const scrollToArticles = () => {
-    const element = document.getElementById("recent-articles");
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
     <section className="relative min-h-[80vh] flex pt-16 overflow-hidden">
       {/* Background image with overlay */}
@@ -39,14 +30,14 @@ const ThoughtLeadershipHero = () => {
 
               {/* Headline */}
               <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-background leading-tight mb-6">
-                The Device Files: <span className="text-primary">Trusted Insights</span> for{" "}
-                MedTech & Wearables Leaders
+                Blythe Karow: <span className="text-primary">Trusted Insights</span> for{" "}
+                Tech Leaders
               </h1>
 
               {/* Subheadline */}
               <p className="text-lg md:text-xl text-background/80 mb-8 max-w-xl">
-                Engaging 1,500+ MedTech and wearables leaders weekly with strategic insights
-                on what it really takes to bring medical devices to market.
+                Blythe Karow writes and speaks on the current state and future of health
+                technology at the convergence of consumer tech, AI, and regulated medtech.
               </p>
 
               {/* CTAs */}
@@ -56,20 +47,22 @@ const ThoughtLeadershipHero = () => {
                   size="lg"
                   className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground transition-all duration-200 text-base font-semibold px-8 py-4 rounded-md"
                 >
-                  <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
-                    Subscribe to The Device Files
+                  <a href="#insights">
+                    Follow Her Insights
                     <ArrowRight className="ml-2 h-5 w-5" />
                   </a>
                 </Button>
 
                 <Button
+                  asChild
                   variant="outline"
                   size="lg"
-                  onClick={scrollToArticles}
                   className="border-2 border-background bg-background/10 text-background hover:bg-background/20 transition-all duration-200 text-base font-semibold px-8 py-4"
                 >
-                  Explore Recent Articles
-                  <ArrowDown className="ml-2 h-5 w-5" />
+                  <a href="#speaking">
+                    Book Blythe to Speak
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </a>
                 </Button>
               </div>
             </div>
