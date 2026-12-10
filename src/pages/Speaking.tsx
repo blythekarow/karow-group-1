@@ -13,7 +13,6 @@ import { ArrowRight } from "lucide-react";
 import stagePhoto from "@/assets/blythe-quantified-self-stage.jpg";
 import chairPhoto from "@/assets/blythe-isi-stage.jpg";
 import medtechWorldPhoto from "@/assets/blythe-medtech-world-engaged.jpg";
-import stagePortrait from "@/assets/blythe-stage-portrait.jpg";
 
 const talks = [
   {
@@ -166,9 +165,9 @@ const Speaking = () => {
             Signature talks
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-3xl">
-            Every talk is tailored to the room, founders, investors, product teams, or
-            corporate leadership, and can be delivered as a keynote, panel, workshop, or
-            fireside.
+            Every talk is tailored to the room. Founders, investors, product teams, or
+            corporate leadership. Blythe is comfortable on stages as a keynote, panelist,
+            workshop leader, or fireside.
           </p>
           <div className="grid gap-12 lg:grid-cols-5 items-start">
             <Accordion type="single" collapsible className="w-full lg:col-span-3">
@@ -275,8 +274,8 @@ const Speaking = () => {
               </h2>
               <p className="text-lg text-muted-foreground mb-8">
                 Blythe's perspective bridges worlds most speakers only know one side of:
-                corporate leadership at global device companies and founder-side scar tissue,
-                the consumer product and the regulated one, the boardroom and the FDA meeting.
+                consumer tech, AI, and medtech; startup to Fortune 50; consumer and clinician
+                facing products; the boardroom and the FDA meeting.
               </p>
               <ul className="space-y-4">
                 <li className="flex gap-3">
@@ -289,9 +288,9 @@ const Speaking = () => {
                 <li className="flex gap-3">
                   <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
                   <p className="text-foreground">
-                    <span className="font-semibold">Both sides of the table: </span>Boston
-                    Scientific, Medtronic, and Johnson &amp; Johnson, then founder and CEO of
-                    an FDA Breakthrough Device Designation company.
+                    <span className="font-semibold">Both sides of the table: </span>
+                    experience in Big MedTech, as the CEO of her own startup, and as a
+                    consultant to wellness and wearables companies commercializing in the US.
                   </p>
                 </li>
                 <li className="flex gap-3">
@@ -314,7 +313,7 @@ const Speaking = () => {
             </div>
             <div className="lg:col-span-2">
               <img
-                src={stagePortrait}
+                src={chairPhoto}
                 alt="Blythe Karow on stage"
                 className="w-full max-w-sm mx-auto rounded-lg shadow-2xl object-cover"
               />
@@ -329,7 +328,7 @@ const Speaking = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10">
             Everything you need to say yes
           </h2>
-          <div className="grid gap-6 md:grid-cols-3 items-stretch">
+          <div className="grid gap-6 md:grid-cols-2 items-stretch">
             <div className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-8">
               <h3 className="text-xl font-semibold text-foreground mb-2">Speaker one-sheet</h3>
               <p className="text-muted-foreground mb-6 flex-grow">
@@ -353,11 +352,7 @@ const Speaking = () => {
                 )}
               </div>
             </div>
-            <img
-              src={chairPhoto}
-              alt="Blythe Karow speaking"
-              className="w-full h-full rounded-lg object-cover object-top hidden md:block"
-            />
+            {/* Photo tile returns here when Blythe sends the new picture */}
           </div>
         </div>
       </section>
