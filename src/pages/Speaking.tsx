@@ -123,7 +123,7 @@ const Speaking = () => {
             src={stagePhoto}
             alt=""
             className="absolute inset-y-0 right-0 w-[68%] h-full object-cover"
-            style={{ objectPosition: "center 12%" }}
+            style={{ objectPosition: "center top" }}
           />
           <div
             className="absolute inset-0"
