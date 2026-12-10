@@ -12,12 +12,6 @@ const spotlightSchedule = [
   { month: "March", topic: "Women's Health and Wearables" },
 ];
 
-const embedStyle = {
-  border: "1px solid rgba(0,0,0,0.1)",
-  background: "white",
-  borderRadius: "8px",
-} as const;
-
 const FollowHerInsightsSection = () => {
   const { ref, isVisible } = useScrollAnimation({ threshold: 0.08 });
 
@@ -40,73 +34,64 @@ const FollowHerInsightsSection = () => {
               <div className="flex items-center justify-center bg-background/10 min-h-[220px] text-background/50 text-sm">
                 Device Files brand image
               </div>
-              <div className="p-6 md:p-8">
+              <div className="p-6 md:p-8 flex flex-col">
                 <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
                   The Publication
                 </p>
                 <h3 className="text-2xl font-bold text-background mb-3">The Device Files</h3>
-                <p className="text-background/80 mb-6">
+                <p className="text-background/80 mb-6 flex-grow">
                   The weekly long-form article on wearables, AI health, and the line into
                   regulated medical products, read by leaders across all of the top wearable
                   companies, as well as the investor and startup communities in the United
                   States and abroad.
                 </p>
-                <div className="text-center mb-3">
-                  <Button asChild variant="outline" className="border-background/40 bg-transparent text-background hover:bg-background/10">
+                <div className="text-center">
+                  <Button
+                    asChild
+                    className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground"
+                  >
                     <a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">
-                      Explore recent articles
+                      Take me to the publication
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
                 </div>
-                <iframe
-                  src={`${SUBSTACK_URL}/embed`}
-                  width="100%"
-                  height="110"
-                  style={embedStyle}
-                  frameBorder="0"
-                  scrolling="no"
-                  title="The Device Files Subscription"
-                />
-                <p className="text-xs text-background/70 mt-2">Free. Unsubscribe anytime.</p>
               </div>
             </div>
 
             {/* Convergence */}
             <div className="grid md:grid-cols-2 rounded-lg border border-background/20 bg-background/5 overflow-hidden">
-              <img
-                src={convergenceBanner}
-                alt="Convergence, from The Device Files"
-                className="h-full w-full object-cover min-h-[220px]"
-              />
-              <div className="p-6 md:p-8">
+              <div
+                className="flex items-center justify-center min-h-[220px] p-4"
+                style={{ backgroundColor: "#01150f" }}
+              >
+                <img
+                  src={convergenceBanner}
+                  alt="Convergence, from The Device Files"
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+              <div className="p-6 md:p-8 flex flex-col">
                 <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
                   The Weekly Newsletter
                 </p>
                 <h3 className="text-2xl font-bold text-background mb-3">Convergence</h3>
-                <p className="text-background/80 mb-6">
+                <p className="text-background/80 mb-6 flex-grow">
                   Everything at the convergence of consumer tech, AI, and medtech, in one
                   weekly email: top headlines, policy updates, FDA authorizations and warning
                   letters, company news, funding, and who's hiring.
                 </p>
-                <div className="text-center mb-3">
-                  <Button asChild variant="outline" className="border-background/40 bg-transparent text-background hover:bg-background/10">
+                <div className="text-center">
+                  <Button
+                    asChild
+                    className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground"
+                  >
                     <a href={CONVERGENCE_URL} target="_blank" rel="noopener noreferrer">
-                      Read a recent issue
+                      Take me to the publication
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </a>
                   </Button>
                 </div>
-                <iframe
-                  src={`${CONVERGENCE_URL}/embed`}
-                  width="100%"
-                  height="110"
-                  style={embedStyle}
-                  frameBorder="0"
-                  scrolling="no"
-                  title="Convergence Newsletter Subscription"
-                />
-                <p className="text-xs text-background/70 mt-2">Free. Unsubscribe anytime.</p>
               </div>
             </div>
 
