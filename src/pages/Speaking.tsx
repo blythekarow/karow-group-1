@@ -10,7 +10,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import stagePhoto from "@/assets/blythe-quantified-self-stage.jpg";
 import conferenceAudience from "@/assets/conference-audience.jpg";
 import chairPhoto from "@/assets/blythe-isi-stage.jpg";
@@ -86,7 +86,7 @@ const Speaking = () => {
       <Navbar />
 
       {/* Hero, house style: full image with gradient fade */}
-      <section className="relative min-h-[68vh] flex pt-16 overflow-hidden">
+      <section className="relative min-h-[80vh] flex pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-accent">
           <img
             src={stagePhoto}
@@ -132,6 +132,11 @@ const Speaking = () => {
               </div>
             </div>
           </div>
+        </div>
+
+        {/* Scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce hidden lg:block">
+          <ChevronDown className="h-8 w-8 text-background/60" />
         </div>
       </section>
 
