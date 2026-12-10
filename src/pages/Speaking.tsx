@@ -61,6 +61,39 @@ const talks = [
   },
 ];
 
+const videos = [
+  {
+    id: "w5JW956Pq4E",
+    title: "The Evolution of Wearables: Moving From Fitness Tracking to Medical Devices",
+    source: "JMIR Publications",
+  },
+  {
+    id: "W8Qc78C1C-4",
+    title: "Unlocking US Market Access",
+    source: "MedTech World North America 2026",
+  },
+  {
+    id: "79Wi2d8-C6w",
+    title: "Mastering the Pitch: MedTech Innovations from Concept to Market",
+    source: "Greenlight Guru",
+  },
+  {
+    id: "pFznque5UVc",
+    title: "AI, Wearables, and the Future of Healthcare",
+    source: "Bluestock Talk, Bluestocking Health",
+  },
+  {
+    id: "zSgRCLP53fc",
+    title: "What Happens When Wearables Meet Regulation",
+    source: "The Sleep Rhythm Doc",
+  },
+  {
+    id: "HeZ75txSdPY",
+    title: "Roundtable on ECG Wearables",
+    source: "Commercialization Confidential",
+  },
+];
+
 const requestDialog = (trigger: React.ReactNode) => (
   <InquiryDialog
     trigger={trigger}
@@ -191,52 +224,44 @@ const Speaking = () => {
             Blythe in action
           </h2>
           <p className="text-lg text-background/80 mb-10">
-            Listen to recent conversations on wearables, AI health, and the line into
-            regulated medical devices.
+            Watch recent keynotes, panels, and conversations on wearables, AI health, and the
+            line into regulated medical devices.
           </p>
-          <div className="grid gap-6 md:grid-cols-2">
-            <a
-              href="https://www.bluestocking.health/bluestock-talk/ep-013-blythe-karow"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
-            >
-              <img
-                src="https://images.squarespace-cdn.com/content/v1/689cbdd368ef6b5ba52affba/1af2f743-3177-4db6-b0b2-083349d9eb72/Bluestock+Talk+Ep+%23013+Blythe+Karow.png"
-                alt="Bluestock Talk episode 13 with Blythe Karow"
-                className="w-full aspect-video object-cover"
-              />
-              <div className="p-5">
-                <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
-                  Bluestock Talk
-                </p>
-                <p className="text-lg font-semibold text-background">
-                  Wearables, and the Future of Healthcare
-                </p>
-              </div>
-            </a>
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            {videos.map((video) => (
+              <a
+                key={video.id}
+                href={`https://www.youtube.com/watch?v=${video.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
+              >
+                <img
+                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                  alt={video.title}
+                  className="w-full aspect-video object-cover"
+                />
+                <div className="p-4">
+                  <p className="text-xs uppercase tracking-[2px] text-primary font-semibold mb-1">
+                    {video.source}
+                  </p>
+                  <p className="font-semibold text-background leading-snug">{video.title}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+          <p className="text-background/80 mt-8">
+            Also listen:{" "}
             <a
               href="https://dcndx.com/podcast/technically-wellness-gray-zone-between-consumer-health-regulated-diagnostics/"
               target="_blank"
               rel="noopener noreferrer"
-              className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
+              className="text-primary hover:underline"
             >
-              <img
-                src="https://eadn-wc02-17242991.nxedge.io/wp-content/uploads/2026/08/expert-insights-s3e13-hero.png"
-                alt="DCN Dx Expert Insights podcast with Blythe Karow"
-                className="w-full aspect-video object-cover"
-              />
-              <div className="p-5">
-                <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
-                  Expert Insights, DCN Dx
-                </p>
-                <p className="text-lg font-semibold text-background">
-                  Is This Technically Wellness? The Gray Zone Between Consumer Health and
-                  Regulated Diagnostics
-                </p>
-              </div>
+              Is This Technically Wellness? on Expert Insights from DCN Dx
             </a>
-          </div>
+            .
+          </p>
         </div>
       </section>
 
