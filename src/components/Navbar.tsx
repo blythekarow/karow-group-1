@@ -9,9 +9,10 @@ const CALENDLY_URL = "https://calendly.com/blythe-karow/new-client-introductory-
 const SUBSTACK_URL = "https://thedevicefiles.substack.com";
 
 const insightsItems = [
-  { label: "CES Health Tech Guide", to: "/ces" },
   { label: "The Device Files", href: SUBSTACK_URL, external: true },
+  { label: "Convergence", href: "https://devicefilesconvergence.substack.com", external: true },
   { label: "Thought Leadership Series", href: "/the-device-files" },
+  { label: "CES Health Tech Guide", to: "/ces" },
 ];
 
 const Navbar = () => {
