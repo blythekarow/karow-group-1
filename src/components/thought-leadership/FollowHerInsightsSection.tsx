@@ -24,9 +24,29 @@ const FollowHerInsightsSection = () => {
             isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
           }`}
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-background mb-12">
+          <h2 className="text-3xl md:text-4xl font-bold text-background mb-8">
             Follow Her Insights
           </h2>
+
+          {/* Featured: the CES guide */}
+          <a
+            href="/ces"
+            className="mb-8 flex flex-col sm:flex-row sm:items-center gap-4 rounded-lg border border-primary/50 bg-primary/10 p-6 transition-colors hover:bg-primary/15"
+          >
+            <div className="flex-grow">
+              <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
+                Free Guide
+              </p>
+              <p className="text-lg text-background font-semibold">
+                The Device Files CES Health Tech Guide: where the health tech is at CES 2027,
+                how to get around the Venetian, and the after-hours events worth getting into.
+              </p>
+            </div>
+            <span className="shrink-0 inline-flex items-center gap-2 font-semibold text-primary">
+              Get the guide
+              <ArrowRight className="h-5 w-5" />
+            </span>
+          </a>
 
           <div className="space-y-8">
             {/* The Device Files */}
