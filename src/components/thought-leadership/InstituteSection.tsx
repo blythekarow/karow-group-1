@@ -10,9 +10,24 @@ const InstituteSection = () => (
         <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-4">
           From The Karow Advisory Group
         </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+        <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-3">
           The Commercialization Institute
         </h2>
+        <p className="text-xl text-foreground font-medium mb-4">
+          A 12-week guided cohort for companies launching in the US.
+        </p>
+        <p className="text-lg text-muted-foreground mb-4 max-w-3xl">
+          If you are bringing a device to the US and have not yet worked out your go-to-market
+          strategy or your commercial viability, this is a structured way to do it with expert
+          guidance, at a fraction of the cost of a consulting engagement. Blythe Karow and
+          Erica Breese lead live sessions every other week, and your team completes
+          assignments in between. You finish with confidence in your commercial viability and
+          a US market entry business plan, with financials you can share with your board and
+          investors.
+        </p>
+        <p className="text-lg font-semibold text-foreground mb-8">
+          Early bird pricing is $6,000 through January 3, then $7,500.
+        </p>
         <Button
           asChild
           size="lg"
