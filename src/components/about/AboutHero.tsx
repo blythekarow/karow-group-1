@@ -1,5 +1,6 @@
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/about-hero.jpg";
 
 const AboutHero = () => {
@@ -47,6 +48,22 @@ const AboutHero = () => {
               <p className="text-base md:text-lg text-background/80 max-w-2xl leading-relaxed">
                 The Karow Advisory Group works at the convergence of consumer tech, AI, and regulated medical products, helping companies find where the line into medical devices is, and when to cross it, before it gets expensive. Senior operators with real-world experience, and the boutique attention and strategic coordination that large firms can't offer.
               </p>
+              <div className="mt-8">
+                <Button
+                  asChild
+                  size="lg"
+                  className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground"
+                >
+                  <a
+                    href="https://calendly.com/blythe-karow/new-client-introductory-meeting"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Let's Talk
+                    <ArrowRight className="ml-2 h-5 w-5" />
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

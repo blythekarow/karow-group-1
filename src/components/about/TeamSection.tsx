@@ -151,6 +151,11 @@ const TeamSection = () => {
           <p className="text-muted-foreground text-lg italic">
             + additional senior experts across clinical, regulatory, reimbursement, and commercialization
           </p>
+          <p className="mt-4">
+            <a href="/services" className="font-medium text-primary hover:underline">
+              Put this team on your problem
+            </a>
+          </p>
         </div>
       </div>
     </section>
