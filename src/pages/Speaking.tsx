@@ -13,6 +13,7 @@ import { ArrowRight } from "lucide-react";
 import stagePhoto from "@/assets/blythe-quantified-self-stage.jpg";
 import chairPhoto from "@/assets/blythe-isi-stage.jpg";
 import medtechWorldPhoto from "@/assets/blythe-medtech-world-engaged.jpg";
+import stagePortrait from "@/assets/blythe-stage-portrait.jpg";
 
 const talks = [
   {
@@ -132,12 +133,12 @@ const Speaking = () => {
             Signature talks
           </h2>
           <p className="text-lg text-muted-foreground mb-10 max-w-3xl">
-            Five talks, one thesis: convergence creates opportunity, and strategy determines
-            who captures it. Each is tailored to the room and can run as a keynote, panel,
-            workshop, or fireside.
+            Every talk is tailored to the room, founders, investors, product teams, or
+            corporate leadership, and can be delivered as a keynote, panel, workshop, or
+            fireside.
           </p>
-          <div className="grid gap-10 lg:grid-cols-2 items-start">
-            <Accordion type="single" collapsible className="w-full">
+          <div className="grid gap-12 lg:grid-cols-5 items-start">
+            <Accordion type="single" collapsible className="w-full lg:col-span-3">
               {talks.map((talk) => (
                 <AccordionItem key={talk.title} value={talk.title}>
                   <AccordionTrigger className="text-left">
@@ -164,13 +165,15 @@ const Speaking = () => {
                 </AccordionItem>
               ))}
             </Accordion>
-            <div className="relative hidden lg:block">
-              <div className="absolute -top-6 -left-6 w-[55%] h-[55%] bg-primary" />
-              <img
-                src={medtechWorldPhoto}
-                alt="Blythe Karow speaking at MedTech World"
-                className="relative z-10 w-full shadow-2xl object-cover rounded-lg"
-              />
+            <div className="hidden lg:block lg:col-span-2 pt-2 pl-6">
+              <div className="relative">
+                <div className="absolute -top-4 -right-4 w-[45%] h-[45%] bg-primary" />
+                <img
+                  src={medtechWorldPhoto}
+                  alt="Blythe Karow on a conference panel"
+                  className="relative z-10 w-full shadow-2xl object-cover rounded-lg"
+                />
+              </div>
             </div>
           </div>
           <p className="text-muted-foreground mt-8">
@@ -184,50 +187,152 @@ const Speaking = () => {
       {/* Blythe in action */}
       <section className="py-16 md:py-20 bg-accent">
         <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-background mb-10">
+          <h2 className="text-3xl md:text-4xl font-bold text-background mb-3">
             Blythe in action
           </h2>
-          <div className="grid gap-6 md:grid-cols-3 items-start">
-            {/* Video embeds replace these stills once the recordings are gathered */}
-            <img src={stagePhoto} alt="Blythe Karow keynote" className="w-full rounded-lg object-cover aspect-video" />
-            <img src={medtechWorldPhoto} alt="Blythe Karow at MedTech World" className="w-full rounded-lg object-cover aspect-video" />
-            <img src={chairPhoto} alt="Blythe Karow on a conference panel" className="w-full rounded-lg object-cover aspect-video" />
-          </div>
-          <p className="text-background/80 mt-6">
-            Recent stages include LSI, MedTech World, MedTech Malta, and ISI, alongside The
-            Device Files Thought Leadership Series dinners at major conferences.
+          <p className="text-lg text-background/80 mb-10">
+            Listen to recent conversations on wearables, AI health, and the line into
+            regulated medical devices.
           </p>
+          <div className="grid gap-6 md:grid-cols-2">
+            <a
+              href="https://www.bluestocking.health/bluestock-talk/ep-013-blythe-karow"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
+            >
+              <img
+                src="https://images.squarespace-cdn.com/content/v1/689cbdd368ef6b5ba52affba/1af2f743-3177-4db6-b0b2-083349d9eb72/Bluestock+Talk+Ep+%23013+Blythe+Karow.png"
+                alt="Bluestock Talk episode 13 with Blythe Karow"
+                className="w-full aspect-video object-cover"
+              />
+              <div className="p-5">
+                <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
+                  Bluestock Talk
+                </p>
+                <p className="text-lg font-semibold text-background">
+                  Wearables, and the Future of Healthcare
+                </p>
+              </div>
+            </a>
+            <a
+              href="https://dcndx.com/podcast/technically-wellness-gray-zone-between-consumer-health-regulated-diagnostics/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
+            >
+              <img
+                src="https://eadn-wc02-17242991.nxedge.io/wp-content/uploads/2026/08/expert-insights-s3e13-hero.png"
+                alt="DCN Dx Expert Insights podcast with Blythe Karow"
+                className="w-full aspect-video object-cover"
+              />
+              <div className="p-5">
+                <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-1">
+                  Expert Insights, DCN Dx
+                </p>
+                <p className="text-lg font-semibold text-background">
+                  Is This Technically Wellness? The Gray Zone Between Consumer Health and
+                  Regulated Diagnostics
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Proof points */}
+      <section className="py-16 md:py-20 bg-background">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+          <div className="grid gap-12 lg:grid-cols-5 items-center">
+            <div className="lg:col-span-3">
+              <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+                Operator. Publisher. Engaging speaker.
+              </h2>
+              <p className="text-lg text-muted-foreground mb-8">
+                Blythe's perspective bridges worlds most speakers only know one side of:
+                corporate leadership at global device companies and founder-side scar tissue,
+                the consumer product and the regulated one, the boardroom and the FDA meeting.
+              </p>
+              <ul className="space-y-4">
+                <li className="flex gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
+                  <p className="text-foreground">
+                    <span className="font-semibold">Proven operator: </span>25 years and 35+
+                    products brought to market in regulated medical devices.
+                  </p>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
+                  <p className="text-foreground">
+                    <span className="font-semibold">Both sides of the table: </span>Boston
+                    Scientific, Medtronic, and Johnson &amp; Johnson, then founder and CEO of
+                    an FDA Breakthrough Device Designation company.
+                  </p>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
+                  <p className="text-foreground">
+                    <span className="font-semibold">The convergence beat: </span>publisher of
+                    The Device Files, read by leaders across all of the top wearable
+                    companies, as well as the investor and startup communities.
+                  </p>
+                </li>
+                <li className="flex gap-3">
+                  <span className="mt-2 h-2 w-2 rounded-full bg-primary shrink-0" />
+                  <p className="text-foreground">
+                    <span className="font-semibold">Rooms, not just stages: </span>host of The
+                    Device Files Thought Leadership Series dinners at conferences across the
+                    US and Europe.
+                  </p>
+                </li>
+              </ul>
+            </div>
+            <div className="lg:col-span-2">
+              <img
+                src={stagePortrait}
+                alt="Blythe Karow on stage"
+                className="w-full max-w-sm mx-auto rounded-lg shadow-2xl object-cover"
+              />
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Everything you need to say yes */}
-      <section className="py-16 md:py-20 bg-background">
-        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+      <section className="py-16 md:py-20 bg-muted/40">
+        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
           <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10">
             Everything you need to say yes
           </h2>
-          <div className="grid gap-6 md:grid-cols-2">
-            <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+          <div className="grid gap-6 md:grid-cols-3 items-stretch">
+            <div className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-8">
               <h3 className="text-xl font-semibold text-foreground mb-2">Speaker one-sheet</h3>
-              <p className="text-muted-foreground mb-5">
+              <p className="text-muted-foreground mb-6 flex-grow">
                 Bio, talks, and headshots in one PDF, available on request.
               </p>
-              {requestDialog(
-                <Button variant="outline">Request the one-sheet</Button>
-              )}
+              <div>
+                {requestDialog(<Button variant="outline">Request the one-sheet</Button>)}
+              </div>
             </div>
-            <div className="rounded-lg border border-border bg-card p-6 md:p-8">
+            <div className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-8">
               <h3 className="text-xl font-semibold text-foreground mb-2">Booking inquiries</h3>
-              <p className="text-muted-foreground mb-5">
+              <p className="text-muted-foreground mb-6 flex-grow">
                 Include your event date, location, audience profile, and format, and you will
                 hear back from Blythe directly.
               </p>
-              {requestDialog(
-                <Button className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground">
-                  Request Blythe to Speak
-                </Button>
-              )}
+              <div>
+                {requestDialog(
+                  <Button className="bg-primary text-primary-foreground hover:bg-secondary hover:text-secondary-foreground">
+                    Request Blythe to Speak
+                  </Button>
+                )}
+              </div>
             </div>
+            <img
+              src={chairPhoto}
+              alt="Blythe Karow speaking"
+              className="w-full h-full rounded-lg object-cover object-top hidden md:block"
+            />
           </div>
         </div>
       </section>
