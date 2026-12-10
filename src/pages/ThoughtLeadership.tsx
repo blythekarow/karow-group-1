@@ -36,8 +36,8 @@ const ThoughtLeadership = () => {
       <BlytheSpotlight />
       <FollowHerInsightsSection />
       <InstituteSection />
-      <SpeakingSection />
       <SummitSection />
+      <SpeakingSection />
       <Footer />
     </div>
   );
