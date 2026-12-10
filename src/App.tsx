@@ -15,6 +15,7 @@ import ScrollToTop from "./components/ScrollToTop";
 import CesGuide from "./pages/CesGuide";
 import Spotlight from "./pages/Spotlight";
 import Institute from "./pages/Institute";
+import Speaking from "./pages/Speaking";
 
 const queryClient = new QueryClient();
 
@@ -34,6 +35,7 @@ const App = () => (
           <Route path="/ces" element={<CesGuide />} />
           <Route path="/spotlight" element={<Spotlight />} />
           <Route path="/institute" element={<Institute />} />
+          <Route path="/speaking" element={<Speaking />} />
           <Route path="/privacy" element={<PrivacyPolicy />} />
           <Route path="/terms" element={<TermsOfService />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
