@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/accordion";
 import { ArrowRight } from "lucide-react";
 import stagePhoto from "@/assets/blythe-quantified-self-stage.jpg";
+import conferenceAudience from "@/assets/conference-audience.jpg";
 import chairPhoto from "@/assets/blythe-isi-stage.jpg";
 import medtechWorldPhoto from "@/assets/blythe-medtech-world-engaged.jpg";
 
@@ -323,24 +324,41 @@ const Speaking = () => {
       </section>
 
       {/* Everything you need to say yes */}
-      <section className="py-16 md:py-20 bg-muted/40">
-        <div className="container mx-auto px-4 md:px-6 max-w-6xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-10">
+      <section className="py-16 md:py-20 overflow-hidden relative bg-background">
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${conferenceAudience})` }}
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background: "linear-gradient(to right, hsl(var(--accent)) 0%, hsl(var(--accent) / 0) 100%)",
+          }}
+        />
+        <div className="container mx-auto px-4 md:px-6 relative z-10 max-w-5xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-background mb-10 text-center">
             Everything you need to say yes
           </h2>
           <div className="grid gap-6 md:grid-cols-2 items-stretch">
-            <div className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-foreground mb-2">Speaker one-sheet</h3>
-              <p className="text-muted-foreground mb-6 flex-grow">
+            <div className="flex flex-col bg-background/10 border border-primary/40 rounded-lg p-6 md:p-8 text-center">
+              <h3 className="text-xl font-semibold text-background mb-2">Speaker one-sheet</h3>
+              <p className="text-background/80 mb-6 flex-grow">
                 Bio, talks, and headshots in one PDF, available on request.
               </p>
               <div>
-                {requestDialog(<Button variant="outline">Request the one-sheet</Button>)}
+                {requestDialog(
+                  <Button
+                    variant="outline"
+                    className="border-background/40 bg-transparent text-background hover:bg-background/10"
+                  >
+                    Request the one-sheet
+                  </Button>
+                )}
               </div>
             </div>
-            <div className="flex flex-col rounded-lg border border-border bg-card p-6 md:p-8">
-              <h3 className="text-xl font-semibold text-foreground mb-2">Booking inquiries</h3>
-              <p className="text-muted-foreground mb-6 flex-grow">
+            <div className="flex flex-col bg-background/10 border border-primary/40 rounded-lg p-6 md:p-8 text-center">
+              <h3 className="text-xl font-semibold text-background mb-2">Booking inquiries</h3>
+              <p className="text-background/80 mb-6 flex-grow">
                 Include your event date, location, audience profile, and format, and you will
                 hear back from Blythe directly.
               </p>
@@ -352,7 +370,6 @@ const Speaking = () => {
                 )}
               </div>
             </div>
-            {/* Photo tile returns here when Blythe sends the new picture */}
           </div>
         </div>
       </section>
