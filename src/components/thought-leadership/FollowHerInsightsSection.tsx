@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import convergenceBanner from "@/assets/convergence-banner.jpg";
+import deviceFilesBrand from "@/assets/device-files-brand.jpg";
 
 const SUBSTACK_URL = "https://thedevicefiles.substack.com";
 const CONVERGENCE_URL = "https://devicefilesconvergence.substack.com";
@@ -30,9 +31,15 @@ const FollowHerInsightsSection = () => {
           <div className="space-y-8">
             {/* The Device Files */}
             <div className="grid md:grid-cols-2 rounded-lg border border-background/20 bg-background/5 overflow-hidden">
-              {/* Brand image slot: swap in the Device Files brand shot */}
-              <div className="flex items-center justify-center bg-background/10 min-h-[220px] text-background/50 text-sm">
-                Device Files brand image
+              <div
+                className="flex items-center justify-center min-h-[220px] p-4"
+                style={{ backgroundColor: "#ffffff" }}
+              >
+                <img
+                  src={deviceFilesBrand}
+                  alt="The Device Files"
+                  className="max-h-full max-w-full object-contain"
+                />
               </div>
               <div className="p-6 md:p-8 flex flex-col">
                 <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
