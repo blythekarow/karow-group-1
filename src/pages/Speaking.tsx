@@ -2,6 +2,7 @@ import usePageSEO from "@/hooks/use-page-seo";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import InquiryDialog from "@/components/InquiryDialog";
+import BlytheInActionSection from "@/components/thought-leadership/BlytheInActionSection";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -61,38 +62,6 @@ const talks = [
   },
 ];
 
-const videos = [
-  {
-    id: "w5JW956Pq4E",
-    title: "The Evolution of Wearables: Moving From Fitness Tracking to Medical Devices",
-    source: "JMIR Publications",
-  },
-  {
-    id: "W8Qc78C1C-4",
-    title: "Unlocking US Market Access",
-    source: "MedTech World North America 2026",
-  },
-  {
-    id: "79Wi2d8-C6w",
-    title: "Mastering the Pitch: MedTech Innovations from Concept to Market",
-    source: "Greenlight Guru",
-  },
-  {
-    id: "pFznque5UVc",
-    title: "AI, Wearables, and the Future of Healthcare",
-    source: "Bluestock Talk, Bluestocking Health",
-  },
-  {
-    id: "zSgRCLP53fc",
-    title: "What Happens When Wearables Meet Regulation",
-    source: "The Sleep Rhythm Doc",
-  },
-  {
-    id: "HeZ75txSdPY",
-    title: "Roundtable on ECG Wearables",
-    source: "Commercialization Confidential",
-  },
-];
 
 const requestDialog = (trigger: React.ReactNode) => (
   <InquiryDialog
@@ -117,12 +86,12 @@ const Speaking = () => {
       <Navbar />
 
       {/* Hero, house style: full image with gradient fade */}
-      <section className="relative min-h-[80vh] flex pt-16 overflow-hidden">
+      <section className="relative min-h-[68vh] flex pt-16 overflow-hidden">
         <div className="absolute inset-0 bg-accent">
           <img
             src={stagePhoto}
             alt=""
-            className="absolute inset-y-0 right-0 w-[68%] h-full object-cover"
+            className="absolute top-20 bottom-0 right-0 w-[68%] object-cover"
             style={{ objectPosition: "center top" }}
           />
           <div
@@ -142,8 +111,8 @@ const Speaking = () => {
                   Keynotes . Panels . Fireside Chats
                 </p>
                 <h1 className="text-2xl md:text-3xl lg:text-4xl xl:text-5xl font-bold text-background leading-tight mb-6">
-                  Blythe Karow: <span className="text-primary">The Business of Technology</span>{" "}
-                  Becoming Healthcare
+                  Blythe Karow: The Business of{" "}
+                  <span className="text-primary">Technology Becoming Healthcare</span>
                 </h1>
                 <p className="text-lg md:text-xl text-background/80 mb-8 max-w-xl">
                   The lines between consumer tech, AI, and regulated medical products are
@@ -224,53 +193,7 @@ const Speaking = () => {
         </div>
       </section>
 
-      {/* Blythe in action */}
-      <section className="py-16 md:py-20 bg-accent">
-        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-          <h2 className="text-3xl md:text-4xl font-bold text-background mb-3">
-            Blythe in action
-          </h2>
-          <p className="text-lg text-background/80 mb-10">
-            Watch recent keynotes, panels, and conversations on wearables, AI health, and the
-            line into regulated medical devices.
-          </p>
-          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
-            {videos.map((video) => (
-              <a
-                key={video.id}
-                href={`https://www.youtube.com/watch?v=${video.id}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group block overflow-hidden rounded-lg border border-background/20 bg-background/5 transition-transform hover:-translate-y-1"
-              >
-                <img
-                  src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
-                  alt={video.title}
-                  className="w-full aspect-video object-cover"
-                />
-                <div className="p-4">
-                  <p className="text-xs uppercase tracking-[2px] text-primary font-semibold mb-1">
-                    {video.source}
-                  </p>
-                  <p className="font-semibold text-background leading-snug">{video.title}</p>
-                </div>
-              </a>
-            ))}
-          </div>
-          <p className="text-background/80 mt-8">
-            Also listen:{" "}
-            <a
-              href="https://dcndx.com/podcast/technically-wellness-gray-zone-between-consumer-health-regulated-diagnostics/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-primary hover:underline"
-            >
-              Is This Technically Wellness? on Expert Insights from DCN Dx
-            </a>
-            .
-          </p>
-        </div>
-      </section>
+      <BlytheInActionSection />
 
       {/* Proof points */}
       <section className="py-16 md:py-20 bg-background">
@@ -350,17 +273,18 @@ const Speaking = () => {
             <div className="flex flex-col bg-background/10 border border-primary/40 rounded-lg p-6 md:p-8 text-center">
               <h3 className="text-xl font-semibold text-background mb-2">Speaker one-sheet</h3>
               <p className="text-background/80 mb-6 flex-grow">
-                Bio, talks, and headshots in one PDF, available on request.
+                Bio, talks, and headshots in one PDF.
               </p>
               <div>
-                {requestDialog(
-                  <Button
-                    variant="outline"
-                    className="border-background/40 bg-transparent text-background hover:bg-background/10"
-                  >
-                    Request the one-sheet
-                  </Button>
-                )}
+                <Button
+                  asChild
+                  variant="outline"
+                  className="border-background/40 bg-transparent text-background hover:bg-background/10"
+                >
+                  <a href="/downloads/blythe-karow-speaker-one-sheet.pdf" download>
+                    Download the one-sheet
+                  </a>
+                </Button>
               </div>
             </div>
             <div className="flex flex-col bg-background/10 border border-primary/40 rounded-lg p-6 md:p-8 text-center">
