@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/accordion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import stagePhoto from "@/assets/blythe-quantified-self-stage.jpg";
-import conferenceAudience from "@/assets/conference-audience.jpg";
+import insightsHero from "@/assets/insights-hero.jpg";
 import chairPhoto from "@/assets/blythe-isi-stage.jpg";
 import medtechWorldPhoto from "@/assets/blythe-medtech-world-engaged.jpg";
 
@@ -277,8 +277,8 @@ const Speaking = () => {
       {/* Everything you need to say yes */}
       <section className="py-16 md:py-20 overflow-hidden relative bg-background">
         <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${conferenceAudience})` }}
+          className="absolute inset-0 bg-cover"
+          style={{ backgroundImage: `url(${insightsHero})`, backgroundPosition: "center top" }}
         />
         <div
           className="absolute inset-0"
