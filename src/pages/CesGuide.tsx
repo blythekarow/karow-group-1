@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LeadSignupForm from "@/components/LeadSignupForm";
@@ -126,6 +126,16 @@ const CesGuide = () => {
   const [submitted, setSubmitted] = useState(false);
   const [dinnerOpen, setDinnerOpen] = useState(false);
 
+  // Direct link to the dinner invitation: /ces#dinner
+  useEffect(() => {
+    if (window.location.hash === "#dinner") {
+      setSubmitted(true);
+      window.setTimeout(() => {
+        document.getElementById("dinner")?.scrollIntoView({ behavior: "smooth" });
+      }, 100);
+    }
+  }, []);
+
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
@@ -169,7 +179,7 @@ const CesGuide = () => {
                 arrived in a few minutes, check your spam folder.
               </p>
 
-              <div className="rounded-lg border border-border bg-card overflow-hidden">
+              <div id="dinner" className="scroll-mt-28 rounded-lg border border-border bg-card overflow-hidden">
                 <img
                   src={dinnerInvite}
                   alt="The Device Files Thought Leadership Series dinner invitation, CES 2027"
