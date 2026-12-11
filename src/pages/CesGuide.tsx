@@ -79,7 +79,7 @@ const CesGuide = () => {
                     healthcare, and tech.
                   </p>
                   <Button asChild>
-                    <a href="/the-device-files#inquire">Request an invite</a>
+                    <a href="https://luma.com/7f7bs6sf?tk=s05Ytv" target="_blank" rel="noopener noreferrer">Request an invite</a>
                   </Button>
                 </div>
               </div>
