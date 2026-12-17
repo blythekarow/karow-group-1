@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import LeadSignupForm from "@/components/LeadSignupForm";
+import LeadSignupForm, { LeadFormData } from "@/components/LeadSignupForm";
+import { Button } from "@/components/ui/button";
 import InterestedInMore from "@/components/InterestedInMore";
 import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
@@ -19,8 +20,32 @@ const pastSpotlights: {
 }[] = [];
 // Past-issue report links go in the list above once issues exist.
 
+const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
+
 const Spotlight = () => {
   const [reportDone, setReportDone] = useState(false);
+  const [reportLead, setReportLead] = useState<LeadFormData | null>(null);
+  const [waitlistJoined, setWaitlistJoined] = useState(false);
+  const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
+
+  const joinWaitlist = async () => {
+    if (!reportLead) return;
+    setWaitlistSubmitting(true);
+    try {
+      const data = new URLSearchParams({
+        formType: "publication-waitlist",
+        name: reportLead.name,
+        email: reportLead.email,
+        company: reportLead.company,
+        role: reportLead.role,
+        convergence_newsletter: "yes",
+      });
+      await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
+      setWaitlistJoined(true);
+    } finally {
+      setWaitlistSubmitting(false);
+    }
+  };
   const [roundtableDone, setRoundtableDone] = useState(false);
 
   useEffect(() => {
@@ -78,7 +103,10 @@ const Spotlight = () => {
                     <LeadSignupForm
                       source="spotlight-cardiac-wearables"
                       buttonLabel="Get the free report"
-                      onSuccess={() => setReportDone(true)}
+                      onSuccess={(lead) => {
+                        setReportLead(lead);
+                        setReportDone(true);
+                      }}
                     />
                   </>
                 ) : (
@@ -90,6 +118,26 @@ const Spotlight = () => {
                       The Spotlight: Cardiac Wearables is being sent to your email now. If it
                       has not arrived in a few minutes, check your spam folder.
                     </p>
+                    <div className="mt-6 rounded-lg border border-primary/50 bg-primary/10 p-5">
+                      {!waitlistJoined ? (
+                        <>
+                          <h3 className="font-semibold text-foreground mb-1">
+                            One more thing.
+                          </h3>
+                          <p className="text-muted-foreground mb-4">
+                            A new publication from The Device Files launches this summer.
+                            Join the waitlist and you will be the first to know.
+                          </p>
+                          <Button onClick={joinWaitlist} disabled={waitlistSubmitting}>
+                            {waitlistSubmitting ? "Joining..." : "Join the waitlist"}
+                          </Button>
+                        </>
+                      ) : (
+                        <p className="font-medium text-foreground">
+                          You are on the waitlist. You will hear from us before the launch.
+                        </p>
+                      )}
+                    </div>
                   </>
                 )}
               </div>
