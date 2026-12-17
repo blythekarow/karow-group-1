@@ -102,6 +102,7 @@ const Spotlight = () => {
                     </div>
                     <LeadSignupForm
                       source="spotlight-cardiac-wearables"
+                      webhookUrl="https://hooks.zapier.com/hooks/catch/26739173/4ioojoy/"
                       buttonLabel="Get the free report"
                       onSuccess={(lead) => {
                         setReportLead(lead);
