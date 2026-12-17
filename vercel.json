@@ -5,6 +5,10 @@
       "destination": "/ces.html"
     },
     {
+      "source": "/one-sheet",
+      "destination": "/onesheet.html"
+    },
+    {
       "source": "/(.*)",
       "destination": "/index.html"
     }
