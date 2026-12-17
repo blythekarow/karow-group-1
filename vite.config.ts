@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => ({
       input: {
         main: path.resolve(__dirname, "index.html"),
         ces: path.resolve(__dirname, "ces.html"),
+        onesheet: path.resolve(__dirname, "onesheet.html"),
       },
     },
   },
