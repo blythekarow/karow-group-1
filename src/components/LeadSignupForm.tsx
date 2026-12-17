@@ -14,6 +14,7 @@ export interface LeadFormData {
 
 interface LeadSignupFormProps {
   source: string;
+  webhookUrl?: string;
   buttonLabel: string;
   onSuccess: (data: LeadFormData) => void;
   consentText?: string;
@@ -21,6 +22,7 @@ interface LeadSignupFormProps {
 
 const LeadSignupForm = ({
   source,
+  webhookUrl = WEBHOOK_URL,
   buttonLabel,
   onSuccess,
   consentText = "By signing up you will also receive the Convergence newsletter from The Device Files. You can unsubscribe at any time.",
@@ -51,7 +53,7 @@ const LeadSignupForm = ({
         role: form.role,
         convergence_newsletter: "yes",
       });
-      await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
+      await fetch(webhookUrl + "?" + data.toString(), { method: "GET", mode: "no-cors" });
       onSuccess(form);
     } catch {
       setError("Something went wrong. Please try again.");
