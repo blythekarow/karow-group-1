@@ -14,7 +14,7 @@ import { Label } from "@/components/ui/label";
 import { Loader2, CheckCircle2 } from "lucide-react";
 import { toast } from "sonner";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
+const RELAY_URL = "/api/lead";
 
 interface InquiryDialogProps {
   trigger: React.ReactNode;
@@ -53,7 +53,7 @@ const InquiryDialog = ({
     setSending(true);
     try {
       const data = new URLSearchParams({ formType, name: form.name, email: form.email, organization: form.organization, details: form.message });
-      await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
+      await fetch(RELAY_URL + "?hook=main&" + data.toString(), { method: "GET" });
       setSent(true);
     } catch {
       toast.error("Something went wrong. Please email blythe.karow@thekarowgroup.com directly.");
