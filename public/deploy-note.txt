@@ -1,0 +1,2 @@
+Deployment marker. Safe to delete.
+Updated 2026-12-20 to apply rotated webhook environment variables.
