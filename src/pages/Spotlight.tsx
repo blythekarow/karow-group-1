@@ -20,8 +20,6 @@ const pastSpotlights: {
 }[] = [];
 // Past-issue report links go in the list above once issues exist.
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
-
 const Spotlight = () => {
   const [reportDone, setReportDone] = useState(false);
   const [reportLead, setReportLead] = useState<LeadFormData | null>(null);
@@ -40,7 +38,7 @@ const Spotlight = () => {
         role: reportLead.role,
         convergence_newsletter: "yes",
       });
-      await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
+      await fetch("/api/lead?hook=main&" + data.toString(), { method: "GET" });
       setWaitlistJoined(true);
     } finally {
       setWaitlistSubmitting(false);
@@ -102,6 +100,7 @@ const Spotlight = () => {
                     </div>
                     <LeadSignupForm
                       source="spotlight-cardiac-wearables"
+                      hook="spotlight"
                       buttonLabel="Get the free report"
                       onSuccess={(lead) => {
                         setReportLead(lead);
@@ -114,27 +113,55 @@ const Spotlight = () => {
                     <h2 className="text-xl font-semibold text-foreground mb-2">
                       Your report is on its way.
                     </h2>
-                    <p className="text-muted-foreground">
+                    <p className="text-muted-foreground mb-2">
                       The Spotlight: Cardiac Wearables is being sent to your email now. If it
                       has not arrived in a few minutes, check your spam folder.
                     </p>
-                    <div className="mt-6 rounded-lg border border-primary/50 bg-primary/10 p-5">
+                    <p className="text-muted-foreground mb-6">
+                      Every monthly spotlight is powered by WISE-R business intelligence.
+                    </p>
+                    <div className="rounded-lg border border-primary/50 bg-primary/10 p-6">
+                      <h3 className="text-lg font-semibold text-foreground mb-1">
+                        Expert policy analysis, powered by advanced business intelligence
+                      </h3>
+                      <p className="text-muted-foreground mb-4">
+                        A members-only weekly briefing that tracks FDA, CMS, and other federal
+                        policy changes for healthtech companies and investors.
+                      </p>
+                      <p className="text-muted-foreground mb-4">
+                        The Karow Advisory Group is partnering with the WISE-R intelligence
+                        platform, used by groups like the U.S. Department of Defense and the
+                        Milken Institute, to provide you the perfect combination of niche
+                        policy insights powered by a world-leading business intelligence
+                        platform.
+                      </p>
+                      <p className="font-semibold text-foreground mb-3">
+                        Policy updates built for commercial decisions.
+                      </p>
+                      <p className="font-medium text-foreground mb-2">What you get</p>
+                      <ul className="list-disc pl-5 text-muted-foreground space-y-1 mb-4">
+                        <li>Weekly updates on the policy changes that affect your company</li>
+                        <li>
+                          A plain-language read on each change, including who it affects and
+                          how to respond
+                        </li>
+                        <li>Alerts when a proposed rule moves toward a final decision</li>
+                      </ul>
+                      <p className="text-muted-foreground mb-4">
+                        Join the waitlist to get early access and founding subscriber pricing.
+                      </p>
                       {!waitlistJoined ? (
                         <>
-                          <h3 className="font-semibold text-foreground mb-1">
-                            One more thing.
-                          </h3>
-                          <p className="text-muted-foreground mb-4">
-                            A new publication from The Device Files launches this summer.
-                            Join the waitlist and you will be the first to know.
-                          </p>
                           <Button onClick={joinWaitlist} disabled={waitlistSubmitting}>
                             {waitlistSubmitting ? "Joining..." : "Join the waitlist"}
                           </Button>
+                          <p className="text-sm text-muted-foreground mt-2">
+                            No payment now. We&apos;ll email you before launch.
+                          </p>
                         </>
                       ) : (
                         <p className="font-medium text-foreground">
-                          You are on the waitlist. You will hear from us before the launch.
+                          You are on the waitlist. We&apos;ll email you before launch.
                         </p>
                       )}
                     </div>
