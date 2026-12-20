@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
+const RELAY_URL = "/api/lead";
 
 export interface LeadFormData {
   name: string;
@@ -14,6 +14,7 @@ export interface LeadFormData {
 
 interface LeadSignupFormProps {
   source: string;
+  hook?: string;
   buttonLabel: string;
   onSuccess: (data: LeadFormData) => void;
   consentText?: string;
@@ -21,6 +22,7 @@ interface LeadSignupFormProps {
 
 const LeadSignupForm = ({
   source,
+  hook = "main",
   buttonLabel,
   onSuccess,
   consentText = "By signing up you will also receive the Convergence newsletter from The Device Files. You can unsubscribe at any time.",
@@ -51,7 +53,7 @@ const LeadSignupForm = ({
         role: form.role,
         convergence_newsletter: "yes",
       });
-      await fetch(WEBHOOK_URL + "?" + data.toString(), { method: "GET", mode: "no-cors" });
+      await fetch(RELAY_URL + "?hook=" + hook + "&" + data.toString(), { method: "GET" });
       onSuccess(form);
     } catch {
       setError("Something went wrong. Please try again.");

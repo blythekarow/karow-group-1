@@ -7,8 +7,6 @@ import headshot from "@/assets/blythe-headshot-new.png";
 import dinnerInvite from "@/assets/ces-dinner-invite.jpg";
 import InterestedInMore from "@/components/InterestedInMore";
 
-const WEBHOOK_URL = "https://hooks.zapier.com/hooks/catch/26739173/46f615q/";
-
 const CesGuide = () => {
   const [submitted, setSubmitted] = useState(false);
 

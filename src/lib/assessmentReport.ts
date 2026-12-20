@@ -242,8 +242,7 @@ export function buildReportHtml(data: ReportData, isAdmin = false): string {
 
 // The Zapier "Catch Hook" URL that receives the assessment data and sends the
 // emails. Previously this lived in the Supabase edge function.
-export const ZAPIER_WEBHOOK_URL =
-  "https://hooks.zapier.com/hooks/catch/26739173/uxtp5t4/";
+export const ZAPIER_WEBHOOK_URL = "/api/lead?hook=assessment";
 
 // Sends the report straight to Zapier from the browser.
 // Uses a form-encoded, no-cors POST so the request always reaches Zapier
