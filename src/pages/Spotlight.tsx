@@ -3,12 +3,10 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import LeadSignupForm, { LeadFormData } from "@/components/LeadSignupForm";
 import { Button } from "@/components/ui/button";
-import InterestedInMore from "@/components/InterestedInMore";
 import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 import vitalfriendLogo from "@/assets/vitalfriend-logo.png";
-import baselInvite from "@/assets/basel-dinner-invite.jpg";
 
 const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
 
@@ -139,41 +137,36 @@ const Spotlight = () => {
                       The Spotlight: Cardiac Wearables is being sent to your email now. If it
                       has not arrived in a few minutes, check your spam folder.
                     </p>
-                    <div className="mb-6 rounded-lg border border-primary/50 bg-primary/10 p-6">
-                      <h3 className="text-lg font-semibold text-foreground mb-1">
-                        Join the live roundtable.
-                      </h3>
-                      <p className="text-muted-foreground mb-4">
-                        Thursday, January 28, 12 PM ET. Hosted by Blythe Karow, with top
-                        industry voices in cardiac wearables and live Q&amp;A.
-                      </p>
-                      {!webinarJoined ? (
-                        <Button onClick={registerForRoundtable} disabled={webinarSubmitting}>
-                          {webinarSubmitting ? "Registering..." : "Register for the roundtable"}
-                        </Button>
-                      ) : (
-                        <p className="font-medium text-foreground">
-                          You are registered. The joining details will arrive by email before
-                          Thursday, January 28.
-                        </p>
-                      )}
-                    </div>
-                    <div className="mb-6 rounded-lg border border-border bg-card overflow-hidden">
-                      <img
-                        src={baselInvite}
-                        alt="The Device Files Thought Leadership Dinner invitation, Health.Tech Basel 2027"
-                        className="w-full object-cover"
-                      />
-                      <div className="p-6">
+                    <div className="mb-6 grid gap-6 md:grid-cols-2 items-stretch">
+                      <div className="rounded-lg border border-primary/50 bg-primary/10 p-6 flex flex-col">
                         <h3 className="text-lg font-semibold text-foreground mb-1">
-                          Going to Health.Tech Basel?
+                          Join the live roundtable.
                         </h3>
-                        <p className="text-muted-foreground mb-4">
+                        <p className="text-muted-foreground mb-4 flex-1">
+                          Thursday, January 28, 12 PM ET. Hosted by Blythe Karow, with top
+                          industry voices in cardiac wearables and live Q&amp;A.
+                        </p>
+                        {!webinarJoined ? (
+                          <Button onClick={registerForRoundtable} disabled={webinarSubmitting} className="self-start">
+                            {webinarSubmitting ? "Registering..." : "Register for the roundtable"}
+                          </Button>
+                        ) : (
+                          <p className="font-medium text-foreground">
+                            You are registered. The joining details will arrive by email before
+                            Thursday, January 28.
+                          </p>
+                        )}
+                      </div>
+                      <div className="rounded-lg border border-border bg-card p-6 flex flex-col">
+                        <h3 className="text-lg font-semibold text-foreground mb-1">
+                          We will be at Health.Tech Basel.
+                        </h3>
+                        <p className="text-muted-foreground mb-4 flex-1">
                           Join us for The Device Files Thought Leadership Dinner, Wednesday,
                           March 3, 6:30 PM, at Hotel Krafft on the Rhine. Private and invite
                           only.
                         </p>
-                        <Button asChild>
+                        <Button asChild className="self-start">
                           <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">
                             Request an invite
                           </a>
@@ -287,7 +280,6 @@ const Spotlight = () => {
               </div>
             </div>
 
-            {reportDone && <InterestedInMore />}
 
             {pastSpotlights.length > 0 && (
               <div className="mt-20 border-t border-border pt-12">
