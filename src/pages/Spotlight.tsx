@@ -69,6 +69,10 @@ const Spotlight = () => {
   useEffect(() => {
     const id = window.location.hash.replace("#", "");
     if (!id) return;
+    if (id === "thankyou") {
+      setReportDone(true);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: "smooth" });
   }, []);
