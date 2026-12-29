@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import LeadSignupForm from "@/components/LeadSignupForm";
 import { Button } from "@/components/ui/button";
 import headshot from "@/assets/blythe-headshot-new.png";
-import dinnerInvite from "@/assets/ces-dinner-invite.jpg";
+import dinnerInvite from "@/assets/basel-dinner-invite.jpg";
 import InterestedInMore from "@/components/InterestedInMore";
 
 const CesGuide = () => {
@@ -66,18 +66,18 @@ const CesGuide = () => {
               <div id="dinner" className="scroll-mt-28 rounded-lg border border-border bg-card overflow-hidden">
                 <img
                   src={dinnerInvite}
-                  alt="The Device Files Thought Leadership Series dinner invitation, CES 2027"
+                  alt="The Device Files Thought Leadership Dinner invitation, Health.Tech Basel 2027"
                   className="w-full object-cover"
                 />
                 <div className="p-6 md:p-8">
                   <p className="text-lg text-foreground mb-6">
-                    The Device Files Thought Leadership Series dinner, Wednesday, January 6, 7 PM,
-                    at Chica in Las Vegas. A private, invite-only dinner on wearables and the
-                    future of remote patient monitoring, with thought leaders across regulatory,
-                    healthcare, and tech.
+                    The Device Files Thought Leadership Dinner at Health.Tech Basel, Wednesday,
+                    March 3, 6:30 PM, at Hotel Krafft on the Rhine. A private, invite-only dinner
+                    with leaders at the convergence of consumer tech, AI, and medtech across
+                    Europe.
                   </p>
                   <Button asChild>
-                    <a href="https://luma.com/7f7bs6sf?tk=s05Ytv" target="_blank" rel="noopener noreferrer">Request an invite</a>
+                    <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">Request an invite</a>
                   </Button>
                 </div>
               </div>

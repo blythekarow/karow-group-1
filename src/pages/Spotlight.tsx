@@ -8,6 +8,7 @@ import { FileText, CalendarDays, ArrowRight } from "lucide-react";
 import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 import vitalfriendLogo from "@/assets/vitalfriend-logo.png";
+import baselInvite from "@/assets/basel-dinner-invite.jpg";
 
 const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
 
@@ -25,6 +26,27 @@ const Spotlight = () => {
   const [reportLead, setReportLead] = useState<LeadFormData | null>(null);
   const [waitlistJoined, setWaitlistJoined] = useState(false);
   const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
+  const [webinarJoined, setWebinarJoined] = useState(false);
+  const [webinarSubmitting, setWebinarSubmitting] = useState(false);
+
+  const registerForRoundtable = async () => {
+    if (!reportLead) return;
+    setWebinarSubmitting(true);
+    try {
+      const data = new URLSearchParams({
+        formType: "spotlight-roundtable",
+        name: reportLead.name,
+        email: reportLead.email,
+        company: reportLead.company,
+        role: reportLead.role,
+        convergence_newsletter: "yes",
+      });
+      await fetch("/api/lead?hook=main&" + data.toString(), { method: "GET" });
+      setWebinarJoined(true);
+    } finally {
+      setWebinarSubmitting(false);
+    }
+  };
 
   const joinWaitlist = async () => {
     if (!reportLead) return;
@@ -117,6 +139,47 @@ const Spotlight = () => {
                       The Spotlight: Cardiac Wearables is being sent to your email now. If it
                       has not arrived in a few minutes, check your spam folder.
                     </p>
+                    <div className="mb-6 rounded-lg border border-primary/50 bg-primary/10 p-6">
+                      <h3 className="text-lg font-semibold text-foreground mb-1">
+                        Join the live roundtable.
+                      </h3>
+                      <p className="text-muted-foreground mb-4">
+                        Thursday, January 28, 12 PM ET. Hosted by Blythe Karow, with top
+                        industry voices in cardiac wearables and live Q&amp;A.
+                      </p>
+                      {!webinarJoined ? (
+                        <Button onClick={registerForRoundtable} disabled={webinarSubmitting}>
+                          {webinarSubmitting ? "Registering..." : "Register for the roundtable"}
+                        </Button>
+                      ) : (
+                        <p className="font-medium text-foreground">
+                          You are registered. The joining details will arrive by email before
+                          Thursday, January 28.
+                        </p>
+                      )}
+                    </div>
+                    <div className="mb-6 rounded-lg border border-border bg-card overflow-hidden">
+                      <img
+                        src={baselInvite}
+                        alt="The Device Files Thought Leadership Dinner invitation, Health.Tech Basel 2027"
+                        className="w-full object-cover"
+                      />
+                      <div className="p-6">
+                        <h3 className="text-lg font-semibold text-foreground mb-1">
+                          Going to Health.Tech Basel?
+                        </h3>
+                        <p className="text-muted-foreground mb-4">
+                          Join us for The Device Files Thought Leadership Dinner, Wednesday,
+                          March 3, 6:30 PM, at Hotel Krafft on the Rhine. Private and invite
+                          only.
+                        </p>
+                        <Button asChild>
+                          <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">
+                            Request an invite
+                          </a>
+                        </Button>
+                      </div>
+                    </div>
                     <p className="text-muted-foreground mb-6">
                       Every monthly spotlight is powered by WISE-R business intelligence.
                     </p>
