@@ -29,27 +29,7 @@ const pastSpotlights: {
 const Spotlight = () => {
   const [reportDone, setReportDone] = useState(false);
   const [reportLead, setReportLead] = useState<LeadFormData | null>(null);
-  const [waitlistJoined, setWaitlistJoined] = useState(false);
-  const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
 
-  const joinWaitlist = async () => {
-    if (!reportLead) return;
-    setWaitlistSubmitting(true);
-    try {
-      const data = new URLSearchParams({
-        formType: "publication-waitlist",
-        name: reportLead.name,
-        email: reportLead.email,
-        company: reportLead.company,
-        role: reportLead.role,
-        convergence_newsletter: "yes",
-      });
-      await fetch("/api/lead?hook=main&" + data.toString(), { method: "GET" });
-      setWaitlistJoined(true);
-    } finally {
-      setWaitlistSubmitting(false);
-    }
-  };
 
   useEffect(() => {
     const id = window.location.hash.replace("#", "");
@@ -157,10 +137,10 @@ const Spotlight = () => {
                         className="w-full"
                       />
                     </a>
-                    <div className="p-6">
-                      <Button asChild className="w-full">
+                    <div className="p-6 flex flex-col flex-1">
+                      <Button asChild className="w-full mt-auto">
                         <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                          Save your free seat
+                          Reserve your spot
                         </a>
                       </Button>
                     </div>
@@ -172,68 +152,13 @@ const Spotlight = () => {
                       className="w-full"
                     />
                     <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-lg font-semibold text-foreground mb-1">
-                      We will be at Health.Tech Basel.
-                    </h3>
-                    <p className="text-muted-foreground mb-4 flex-1">
-                      Join us for The Device Files Thought Leadership Dinner, Wednesday,
-                      March 3, 6:30 PM, at Hotel Krafft on the Rhine. Private and invite
-                      only.
-                    </p>
-                    <Button asChild className="self-start">
-                      <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">
-                        Request an invite
-                      </a>
-                    </Button>
+                      <Button asChild className="w-full mt-auto">
+                        <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">
+                          Request an invite
+                        </a>
+                      </Button>
                     </div>
                   </div>
-                </div>
-                <div className="rounded-lg border border-border bg-card p-6">
-                  <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-2">
-                    Powered by WISE-R business intelligence
-                  </p>
-                  <h3 className="text-lg font-semibold text-foreground mb-1">
-                    Expert policy analysis, powered by advanced business intelligence
-                  </h3>
-                  <p className="text-muted-foreground mb-4">
-                    A members-only weekly briefing that tracks FDA, CMS, and other federal
-                    policy changes for healthtech companies and investors.
-                  </p>
-                  <p className="text-muted-foreground mb-4">
-                    The Karow Advisory Group is partnering with the WISE-R intelligence
-                    platform, used by groups like the U.S. Department of Defense and the
-                    Milken Institute, to provide you the perfect combination of niche policy
-                    insights powered by a world-leading business intelligence platform.
-                  </p>
-                  <p className="font-semibold text-foreground mb-3">
-                    Policy updates built for commercial decisions.
-                  </p>
-                  <p className="font-medium text-foreground mb-2">What you get</p>
-                  <ul className="list-disc pl-5 text-muted-foreground space-y-1 mb-4">
-                    <li>Weekly updates on the policy changes that affect your company</li>
-                    <li>
-                      A plain-language read on each change, including who it affects and how
-                      to respond
-                    </li>
-                    <li>Alerts when a proposed rule moves toward a final decision</li>
-                  </ul>
-                  <p className="text-muted-foreground mb-4">
-                    Join the waitlist to get early access and founding subscriber pricing.
-                  </p>
-                  {!waitlistJoined ? (
-                    <>
-                      <Button onClick={joinWaitlist} disabled={waitlistSubmitting}>
-                        {waitlistSubmitting ? "Joining..." : "Join the waitlist"}
-                      </Button>
-                      <p className="text-sm text-muted-foreground mt-2">
-                        No payment now. We&apos;ll email you before launch.
-                      </p>
-                    </>
-                  ) : (
-                    <p className="font-medium text-foreground">
-                      You are on the waitlist. We&apos;ll email you before launch.
-                    </p>
-                  )}
                 </div>
               </div>
             )}
