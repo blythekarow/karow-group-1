@@ -9,7 +9,7 @@ const CALENDLY_URL = "https://calendly.com/blythe-karow/new-client-introductory-
 
 const insightsItems = [
   { label: "Thought Leadership", to: "/insights#insights" },
-  { label: "CES Health Tech Guide", to: "/ces" },
+  { label: "January Spotlight", to: "/spotlight" },
   { label: "Commercialization Institute", href: "https://commercializationinstitute.kit.com", external: true },
 ];
 
