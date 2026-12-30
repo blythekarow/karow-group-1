@@ -8,10 +8,47 @@ import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 import vitalfriendLogo from "@/assets/vitalfriend-logo.png";
 import reportPromo from "@/assets/spotlight-report-promo.jpg";
-import roundtablePromo from "@/assets/spotlight-roundtable-promo.jpg";
+import kenNelson from "@/assets/panel-ken-nelson.jpg";
+import scottDavie from "@/assets/panel-scott-davie.jpg";
+import sherylNeelankavil from "@/assets/panel-sheryl-neelankavil.jpg";
+import blytheKarowPanel from "@/assets/panel-blythe-karow.jpg";
 import baselInvite from "@/assets/basel-dinner-invite.jpg";
 
 const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
+
+const ROUNDTABLE_REGISTER_URL =
+  "https://us06web.zoom.us/webinar/register/WN_diVR1EJrSbm-pAOw1QryPg";
+
+const panel = [
+  {
+    img: kenNelson,
+    name: "Ken Nelson",
+    role: "Panelist",
+    title: "General Partner, HeartX Fund; Venture Partner, Star51 Capital",
+    line: "Ken Nelson built the commercial teams behind three leading cardiac patch monitors, at BioTelemetry, iRhythm, and Bardy Diagnostics.",
+  },
+  {
+    img: scottDavie,
+    name: "Scott Davie",
+    role: "Panelist",
+    title: "Product Innovation Leader, Cardiac Devices and Wearables",
+    line: "Scott Davie has more than 30 years of experience in cardiac device innovation, from pacing to heart failure to blood pressure.",
+  },
+  {
+    img: sherylNeelankavil,
+    name: "Dr. Sheryl Neelankavil",
+    role: "Panelist",
+    title: "Founder and CEO, Medical Solutions Consultants",
+    line: "Dr. Sheryl Neelankavil leads Medical Solutions Consultants and has extensive experience using wearables for remote patient monitoring.",
+  },
+  {
+    img: blytheKarowPanel,
+    name: "Blythe Karow",
+    role: "Host",
+    title: "Founder and CEO, The Karow Advisory Group; Founder and Host, The Device Files",
+    line: "Blythe Karow advises medtech, wearables, and AI health companies on commercialization and publishes The Device Files.",
+  },
+];
 
 // Add past issues here once there are any; the section only renders when this list has entries.
 const pastSpotlights: {
@@ -27,27 +64,6 @@ const Spotlight = () => {
   const [reportLead, setReportLead] = useState<LeadFormData | null>(null);
   const [waitlistJoined, setWaitlistJoined] = useState(false);
   const [waitlistSubmitting, setWaitlistSubmitting] = useState(false);
-  const [webinarJoined, setWebinarJoined] = useState(false);
-  const [webinarSubmitting, setWebinarSubmitting] = useState(false);
-
-  const registerForRoundtable = async () => {
-    if (!reportLead) return;
-    setWebinarSubmitting(true);
-    try {
-      const data = new URLSearchParams({
-        formType: "spotlight-roundtable",
-        name: reportLead.name,
-        email: reportLead.email,
-        company: reportLead.company,
-        role: reportLead.role,
-        convergence_newsletter: "yes",
-      });
-      await fetch("/api/lead?hook=main&" + data.toString(), { method: "GET" });
-      setWebinarJoined(true);
-    } finally {
-      setWebinarSubmitting(false);
-    }
-  };
 
   const joinWaitlist = async () => {
     if (!reportLead) return;
@@ -125,7 +141,7 @@ const Spotlight = () => {
                     <FileText className="h-5 w-5 text-primary mt-1 shrink-0" />
                     <div>
                       <h2 className="text-xl font-semibold text-foreground">Get the report</h2>
-                      <p className="text-muted-foreground">49 pages, free.</p>
+                      <p className="text-muted-foreground">71 pages, free.</p>
                     </div>
                   </div>
                   <LeadSignupForm
@@ -149,31 +165,40 @@ const Spotlight = () => {
                   not arrived in a few minutes, check your spam folder.
                 </p>
                 <div className="mb-8 grid gap-6 md:grid-cols-2 items-start">
-                  <div className="rounded-lg border border-primary/50 bg-primary/10 overflow-hidden flex flex-col">
-                    <img
-                      src={roundtablePromo}
-                      alt="Live roundtable: Cardiac wearables, hosted by Blythe Karow with panelist Ken Nelson"
-                      className="w-full"
-                    />
-                    <div className="p-6 flex flex-col flex-1">
-                    <h3 className="text-lg font-semibold text-foreground mb-1">
-                      Join the live roundtable.
-                    </h3>
-                    <p className="text-muted-foreground mb-4 flex-1">
-                      Thursday, January 28, 12 PM ET. Hosted by Blythe Karow, with top
-                      industry voices in cardiac wearables and live Q&amp;A.
+                  <div className="rounded-lg border border-primary/50 bg-primary/10 p-6 flex flex-col">
+                    <p className="text-xs uppercase tracking-[2px] text-primary font-semibold mb-2">
+                      The Device Files Spotlight live roundtable
                     </p>
-                    {!webinarJoined ? (
-                      <Button onClick={registerForRoundtable} disabled={webinarSubmitting} className="self-start">
-                        {webinarSubmitting ? "Registering..." : "Register for the roundtable"}
-                      </Button>
-                    ) : (
-                      <p className="font-medium text-foreground">
-                        You are registered. The joining details will arrive by email before
-                        Thursday, January 28.
-                      </p>
-                    )}
+                    <h3 className="text-lg font-semibold text-foreground mb-1">
+                      Cardiac wearables: what holds up in the clinic?
+                    </h3>
+                    <p className="text-muted-foreground mb-5">
+                      Thursday, January 28, 2027, 12 PM ET. Free. Presented by VitalFriend,
+                      and sponsored by The Karow Advisory Group.
+                    </p>
+                    <div className="grid grid-cols-2 gap-4 mb-5">
+                      {panel.map((person) => (
+                        <div key={person.name}>
+                          <img
+                            src={person.img}
+                            alt={person.name}
+                            className="w-full rounded-md mb-2"
+                          />
+                          <p className="font-semibold text-foreground leading-tight">
+                            {person.name}
+                          </p>
+                          <p className="text-xs text-primary font-semibold uppercase tracking-wide mb-1">
+                            {person.role}
+                          </p>
+                          <p className="text-xs text-muted-foreground">{person.title}</p>
+                        </div>
+                      ))}
                     </div>
+                    <Button asChild className="self-start">
+                      <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
+                        Register for the roundtable
+                      </a>
+                    </Button>
                   </div>
                   <div className="rounded-lg border border-primary/50 bg-primary/10 overflow-hidden flex flex-col">
                     <img
