@@ -8,10 +8,7 @@ import headshot from "@/assets/blythe-headshot-new.png";
 import karowLogo from "@/assets/logo.png";
 import vitalfriendLogo from "@/assets/vitalfriend-logo.png";
 import reportPromo from "@/assets/spotlight-report-promo.jpg";
-import kenNelson from "@/assets/panel-ken-nelson.jpg";
-import scottDavie from "@/assets/panel-scott-davie.jpg";
-import sherylNeelankavil from "@/assets/panel-sheryl-neelankavil.jpg";
-import blytheKarowPanel from "@/assets/panel-blythe-karow.jpg";
+import roundtablePromo from "@/assets/spotlight-roundtable-promo.jpg";
 import baselInvite from "@/assets/basel-dinner-invite.jpg";
 
 const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
@@ -19,36 +16,6 @@ const DEVICE_FILES_LINK = "https://www.linkedin.com/company/the-device-files/";
 const ROUNDTABLE_REGISTER_URL =
   "https://us06web.zoom.us/webinar/register/WN_diVR1EJrSbm-pAOw1QryPg";
 
-const panel = [
-  {
-    img: kenNelson,
-    name: "Ken Nelson",
-    role: "Panelist",
-    title: "General Partner, HeartX Fund; Venture Partner, Star51 Capital",
-    line: "Ken Nelson built the commercial teams behind three leading cardiac patch monitors, at BioTelemetry, iRhythm, and Bardy Diagnostics.",
-  },
-  {
-    img: scottDavie,
-    name: "Scott Davie",
-    role: "Panelist",
-    title: "Product Innovation Leader, Cardiac Devices and Wearables",
-    line: "Scott Davie has more than 30 years of experience in cardiac device innovation, from pacing to heart failure to blood pressure.",
-  },
-  {
-    img: sherylNeelankavil,
-    name: "Dr. Sheryl Neelankavil",
-    role: "Panelist",
-    title: "Founder and CEO, Medical Solutions Consultants",
-    line: "Dr. Sheryl Neelankavil leads Medical Solutions Consultants and has extensive experience using wearables for remote patient monitoring.",
-  },
-  {
-    img: blytheKarowPanel,
-    name: "Blythe Karow",
-    role: "Host",
-    title: "Founder and CEO, The Karow Advisory Group; Founder and Host, The Device Files",
-    line: "Blythe Karow advises medtech, wearables, and AI health companies on commercialization and publishes The Device Files.",
-  },
-];
 
 // Add past issues here once there are any; the section only renders when this list has entries.
 const pastSpotlights: {
@@ -102,24 +69,19 @@ const Spotlight = () => {
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-3">
-              A free monthly industry report from The Device Files
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              The Spotlight: Cardiac Wearables
-            </h1>
-            <p className="text-lg text-muted-foreground mb-6">
-              60 events that moved the market, $1.28 billion in disclosed rounds and deals,
-              and 48 people to follow. From{" "}
+              A free monthly industry report from{" "}
               <a
                 href={DEVICE_FILES_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="underline hover:text-foreground"
               >
                 The Device Files
               </a>
-              .
             </p>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              The Spotlight: Cardiac Wearables
+            </h1>
             <div className="flex items-center justify-center gap-3 mb-10">
               <img
                 src={headshot}
@@ -155,50 +117,53 @@ const Spotlight = () => {
                   />
                 </div>
               </div>
+            ) : null}
+            {!reportDone ? (
+              <p className="mt-6 text-muted-foreground">
+                Also this month:{" "}
+                <a
+                  href="https://us06web.zoom.us/webinar/register/WN_diVR1EJrSbm-pAOw1QryPg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-medium hover:underline"
+                >
+                  register for the live roundtable
+                </a>{" "}
+                on January 28, or{" "}
+                <a
+                  href="https://luma.com/41fvb3c8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-medium hover:underline"
+                >
+                  request an invite to the Basel dinner
+                </a>
+                .
+              </p>
             ) : (
               <div className="text-left">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                  Your report is on its way.
+                <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-2">
+                  The report is being sent to your email now.
                 </h2>
-                <p className="text-muted-foreground mb-8">
-                  The Spotlight: Cardiac Wearables is being sent to your email now. If it has
-                  not arrived in a few minutes, check your spam folder.
+                <p className="text-lg text-muted-foreground mb-8">
+                  If it has not arrived in a few minutes, please check your spam folder.
                 </p>
                 <div className="mb-8 grid gap-6 md:grid-cols-2 items-start">
-                  <div className="rounded-lg border border-primary/50 bg-primary/10 p-6 flex flex-col">
-                    <p className="text-xs uppercase tracking-[2px] text-primary font-semibold mb-2">
-                      The Device Files Spotlight live roundtable
-                    </p>
-                    <h3 className="text-lg font-semibold text-foreground mb-1">
-                      Cardiac wearables: what holds up in the clinic?
-                    </h3>
-                    <p className="text-muted-foreground mb-5">
-                      Thursday, January 28, 2027, 12 PM ET. Free. Presented by VitalFriend,
-                      and sponsored by The Karow Advisory Group.
-                    </p>
-                    <div className="grid grid-cols-2 gap-4 mb-5">
-                      {panel.map((person) => (
-                        <div key={person.name}>
-                          <img
-                            src={person.img}
-                            alt={person.name}
-                            className="w-full rounded-md mb-2"
-                          />
-                          <p className="font-semibold text-foreground leading-tight">
-                            {person.name}
-                          </p>
-                          <p className="text-xs text-primary font-semibold uppercase tracking-wide mb-1">
-                            {person.role}
-                          </p>
-                          <p className="text-xs text-muted-foreground">{person.title}</p>
-                        </div>
-                      ))}
+                  <div className="rounded-lg border border-primary/50 bg-primary/10 overflow-hidden flex flex-col">
+                    <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
+                      <img
+                        src={roundtablePromo}
+                        alt="Cardiac wearables live roundtable, Thursday, January 28, Noon ET, with Blythe Karow, Ken Nelson, Scott Davie, and Dr. Sheryl Neelankavil"
+                        className="w-full"
+                      />
+                    </a>
+                    <div className="p-6">
+                      <Button asChild className="w-full">
+                        <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
+                          Save your free seat
+                        </a>
+                      </Button>
                     </div>
-                    <Button asChild className="self-start">
-                      <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                        Register for the roundtable
-                      </a>
-                    </Button>
                   </div>
                   <div className="rounded-lg border border-primary/50 bg-primary/10 overflow-hidden flex flex-col">
                     <img
