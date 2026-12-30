@@ -102,24 +102,19 @@ const Spotlight = () => {
         <div className="container mx-auto px-4 md:px-6">
           <div className="max-w-3xl mx-auto text-center">
             <p className="text-sm uppercase tracking-[2px] text-primary font-semibold mb-3">
-              A free monthly industry report from The Device Files
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-              The Spotlight: Cardiac Wearables
-            </h1>
-            <p className="text-lg text-muted-foreground mb-6">
-              60 events that moved the market, $1.28 billion in disclosed rounds and deals,
-              and 48 people to follow. From{" "}
+              A free monthly industry report from{" "}
               <a
                 href={DEVICE_FILES_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary hover:underline"
+                className="underline hover:text-foreground"
               >
                 The Device Files
               </a>
-              .
             </p>
+            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
+              The Spotlight: Cardiac Wearables
+            </h1>
             <div className="flex items-center justify-center gap-3 mb-10">
               <img
                 src={headshot}
@@ -155,14 +150,36 @@ const Spotlight = () => {
                   />
                 </div>
               </div>
+            ) : null}
+            {!reportDone ? (
+              <p className="mt-6 text-muted-foreground">
+                Also this month:{" "}
+                <a
+                  href="https://us06web.zoom.us/webinar/register/WN_diVR1EJrSbm-pAOw1QryPg"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-medium hover:underline"
+                >
+                  register for the live roundtable
+                </a>{" "}
+                on January 28, or{" "}
+                <a
+                  href="https://luma.com/41fvb3c8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-primary font-medium hover:underline"
+                >
+                  request an invite to the Basel dinner
+                </a>
+                .
+              </p>
             ) : (
               <div className="text-left">
-                <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-2">
-                  Your report is on its way.
+                <h2 className="text-xl md:text-2xl font-semibold text-foreground mb-2">
+                  The report is being sent to your email now.
                 </h2>
-                <p className="text-muted-foreground mb-8">
-                  The Spotlight: Cardiac Wearables is being sent to your email now. If it has
-                  not arrived in a few minutes, check your spam folder.
+                <p className="text-lg text-muted-foreground mb-8">
+                  If it has not arrived in a few minutes, please check your spam folder.
                 </p>
                 <div className="mb-8 grid gap-6 md:grid-cols-2 items-start">
                   <div className="rounded-lg border border-primary/50 bg-primary/10 p-6 flex flex-col">
