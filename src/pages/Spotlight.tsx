@@ -138,10 +138,9 @@ const Spotlight = () => {
                       />
                     </a>
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-muted-foreground mb-4">Free and open to the public.</p>
                       <Button asChild className="w-full mt-auto">
                         <a href={ROUNDTABLE_REGISTER_URL} target="_blank" rel="noopener noreferrer">
-                          Save your free seat
+                          Reserve your spot
                         </a>
                       </Button>
                     </div>
@@ -153,7 +152,6 @@ const Spotlight = () => {
                       className="w-full"
                     />
                     <div className="p-6 flex flex-col flex-1">
-                      <p className="text-muted-foreground mb-4">Private and invite only.</p>
                       <Button asChild className="w-full mt-auto">
                         <a href="https://luma.com/41fvb3c8" target="_blank" rel="noopener noreferrer">
                           Request an invite
