@@ -141,7 +141,7 @@ const Spotlight = () => {
                     <FileText className="h-5 w-5 text-primary mt-1 shrink-0" />
                     <div>
                       <h2 className="text-xl font-semibold text-foreground">Get the report</h2>
-                      <p className="text-muted-foreground">49 pages, free.</p>
+                      <p className="text-muted-foreground">71 pages, free.</p>
                     </div>
                   </div>
                   <LeadSignupForm
