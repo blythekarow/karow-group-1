@@ -1,4 +1,5 @@
 import wearableImage from "@/assets/wearable-device-testing.jpg";
+import { Button } from "@/components/ui/button";
 import techImage from "@/assets/medtech-abstract-bg.jpg";
 import investorImage from "@/assets/business-handshake.jpg";
 
@@ -44,11 +45,11 @@ const AudienceSection = () => {
             </div>
           ))}
         </div>
-        <p className="text-center mt-10">
-          <a href="/services" className="font-medium text-primary hover:underline">
-            See how we help you cross
-          </a>
-        </p>
+        <div className="text-center mt-10">
+          <Button asChild size="lg">
+            <a href="/services">See how we help you cross</a>
+          </Button>
+        </div>
       </div>
     </section>
   );
