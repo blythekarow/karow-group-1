@@ -15,7 +15,7 @@ const audiences = [
   },
   {
     title: "For Investors",
-    body: "Evaluation of opportunities at the convergence: product viability, regulatory exposure, and how risky the path really is.",
+    body: "Evaluating an opportunity at the convergence of consumer tech, AI, and medtech? We tell you whether the product and its roadmap are actually wellness or medtech, where the regulatory risk sits, and whether the product and clinical story hold up.",
     image: investorImage,
   },
 ];
