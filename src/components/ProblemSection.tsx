@@ -19,15 +19,15 @@ const ProblemSection = () => {
             }`}
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6 leading-tight">
-              Every Decision Matters – Don't Let Uncertainty Burn Money and Slow You Down
+              Every Decision Matters. Don't Let Uncertainty Burn Money and Slow You Down.
             </h2>
             
             <div className="space-y-4 text-muted-foreground leading-relaxed mb-8 text-lg">
               <p>
-                Without a clear commercialization roadmap, you risk choosing the wrong regulatory pathway, running studies that don't support reimbursement, and missing critical investor or market access milestones.
+                Call it wellness when the FDA calls it a medical device, and you risk warning letters, pulled features, and a stalled launch. Cross into medtech without a roadmap, and you risk the wrong regulatory pathway, studies that don't support reimbursement, and missed investor and market access milestones.
               </p>
               <p>
-                In regulated health, moving fast without integrated strategy doesn't accelerate success. It leads to stalled clearances, wasted capital, and lost competitive opportunities.
+                In regulated health, moving fast without integrated strategy doesn't accelerate success. It burns capital and hands the lead to competitors who knew where their product sat.
               </p>
             </div>
             

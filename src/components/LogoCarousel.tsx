@@ -13,6 +13,7 @@ import whinLogo from "@/assets/logos/whin.png";
 import pulsettoLogo from "@/assets/logos/pulsetto.png";
 import stethomeLogo from "@/assets/logos/stethome.png";
 import naviLogo from "@/assets/logos/navi.png";
+import vitalfriendLogo from "@/assets/logos/vitalfriend.png";
 
 const logos = [
   { name: "Johnson & Johnson", src: johnsonJohnsonLogo },
@@ -22,6 +23,7 @@ const logos = [
   { name: "Pulsetto", src: pulsettoLogo },
   { name: "StethoMe", src: stethomeLogo },
   { name: "Navi Medical Technologies", src: naviLogo },
+  { name: "VitalFriend", src: vitalfriendLogo },
   { name: "NeuroGeneces", src: neurogenecesLogo },
   { name: "Evren Technologies", src: evrenLogo },
   { name: "Corvivo", src: corvivoLogo },
