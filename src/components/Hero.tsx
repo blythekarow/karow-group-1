@@ -37,11 +37,11 @@ const Hero = () => {
                 Strategic Leadership that{" "}
                 <span className="text-primary whitespace-nowrap">Accelerates Execution</span>
                 <br />
-                in MedTech, Wearables, and DTx
+                in MedTech, Wearables, and Digital Health
               </h1>
               
               <p className="text-lg md:text-xl text-background/80 mb-8 max-w-2xl">
-                From concept to commercialization, we provide integrated strategy, expertise, and execution for companies navigating the US market.
+                Wellness product or medical device? You don't get to decide where the line is. The FDA does. For companies navigating the US market, we bring the strategy, expertise, and execution to know where your product sits, and to succeed on either side of the line.
               </p>
               
               {/* CTAs */}

@@ -10,12 +10,12 @@ const audiences = [
   },
   {
     title: "For Consumer Tech & AI Companies",
-    body: "Moving into connected health or the quantified self? We sit in your strategy meetings so you see a hot zone before you are in it.",
+    body: "Are you sure you are not a medical device? We help you pick a side, wellness or medtech, then either stay compliant as a wellness product or execute toward FDA authorization and commercialization.",
     image: techImage,
   },
   {
     title: "For Investors",
-    body: "Evaluation of opportunities at the convergence: product viability, regulatory exposure, and how risky the path really is.",
+    body: "Evaluating an opportunity at the convergence of consumer tech, AI, and medtech? We tell you whether the product and its roadmap are actually wellness or medtech, where the regulatory risk sits, and whether the product and clinical story hold up.",
     image: investorImage,
   },
 ];
